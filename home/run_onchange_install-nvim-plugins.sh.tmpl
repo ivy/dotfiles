@@ -27,6 +27,14 @@ nvim --headless "+Lazy! restore" +qa
 cp "{{ .chezmoi.sourceDir }}/dot_config/nvim/lazy-lock.json" "${HOME}/.config/nvim/lazy-lock.json"
 nvim --headless "+Lazy! restore" +qa
 
+# LazyVim installs treesitter parsers asynchronously after startup, so a
+# headless session can quit before any of them compile. Install the
+# ensure_installed list and wait for it, failing if it does not finish.
+echo "🌳 Installing treesitter parsers..."
+nvim --headless \
+    -c 'lua local ok, err = pcall(function() require("nvim-treesitter").install(LazyVim.opts("nvim-treesitter").ensure_installed or {}):wait(1800000) end) if not ok then io.stderr:write(tostring(err) .. "\n") vim.cmd("cquit 1") end' \
+    -c qa
+
 if [[ "${DEBUG:-}" == "1" ]]; then
     echo "✅ Neovim plugins synchronized successfully!"
 fi
