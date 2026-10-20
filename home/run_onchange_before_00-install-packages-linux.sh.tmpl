@@ -51,9 +51,24 @@ echo "Installing missing packages: ${missing[*]}"
 if command -v dnf >/dev/null 2>&1; then
     "${sudo[@]}" dnf install -y "${missing[@]}"
 else
-    # Without this, debconf falls back to asking package questions on stdin
-    "${sudo[@]}" apt-get update -qq
-    "${sudo[@]}" env DEBIAN_FRONTEND=noninteractive apt-get install -y "${missing[@]}"
+    # Cloud workspaces run other apt jobs concurrently. DPkg::Lock::Timeout
+    # makes install wait for the dpkg lock, but update takes the lists lock,
+    # which that option does not cover (apt 2.8), and a concurrent update can
+    # also break an install's downloads. Retry the pair rather than fail on
+    # whichever job got there first.
+    for attempt in 1 2 3 4 5 6; do
+        # DEBIAN_FRONTEND: without it, debconf asks package questions on stdin
+        if "${sudo[@]}" apt-get update -qq &&
+            "${sudo[@]}" env DEBIAN_FRONTEND=noninteractive \
+                apt-get -o DPkg::Lock::Timeout=600 install -y "${missing[@]}"; then
+            break
+        fi
+        if [ "${attempt}" -eq 6 ]; then
+            exit 1
+        fi
+        echo "apt failed (attempt ${attempt}/6); another apt job may be running, retrying in 20s..." >&2
+        sleep 20
+    done
 fi
 
 echo "Package installation complete"

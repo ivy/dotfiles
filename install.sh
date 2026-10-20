@@ -281,6 +281,31 @@ need_sudo() {
 	fi
 }
 
+# Cloud workspaces (Coder, Codespaces) run their own apt jobs while this runs.
+# DPkg::Lock::Timeout makes `apt-get install` wait for the dpkg lock, but
+# `apt-get update` takes the lists lock, which that option does not cover
+# (apt 2.8), so retry it instead, but only while the lock is the problem.
+apt_get_update() {
+	attempt=1
+	while :; do
+		if apt_out="$(run_with_sudo apt-get update "$@" 2>&1)"; then
+			printf '%s\n' "$apt_out"
+			return 0
+		fi
+		printf '%s\n' "$apt_out" >&2
+		case "$apt_out" in
+		*"Could not get lock"*) ;;
+		*) return 1 ;;
+		esac
+		if [ "$attempt" -ge 60 ]; then
+			return 1
+		fi
+		log_info "Another apt job holds the package lists lock, retrying in 10s ($attempt/60)..."
+		attempt=$((attempt + 1))
+		sleep 10
+	done
+}
+
 # Function to run command with sudo if needed
 run_with_sudo() {
 	if need_sudo; then
@@ -378,7 +403,7 @@ install_cosign() {
 			return 0
 		fi
 	elif command -v apt-get >/dev/null 2>&1; then
-		if try_package_install "cosign" "apt" "run_with_sudo apt-get update && run_with_sudo apt-get install -y cosign"; then
+		if try_package_install "cosign" "apt" "apt_get_update && run_with_sudo apt-get -o DPkg::Lock::Timeout=600 install -y cosign"; then
 			return 0
 		else
 			log_info "Cosign not available in apt repositories, falling back to binary installation"
@@ -462,13 +487,13 @@ install_mise() {
 		esac
 
 		# Install required dependencies and set up repository
-		if run_with_sudo apt-get update -y && run_with_sudo apt-get install -y gpg wget curl; then
+		if apt_get_update -y && run_with_sudo apt-get -o DPkg::Lock::Timeout=600 install -y gpg wget curl; then
 			if run_with_sudo install -dm 755 /etc/apt/keyrings; then
 				download_cmd=$(get_download_cmd)
 
 				if $download_cmd https://mise.jdx.dev/gpg-key.pub | gpg --dearmor | run_with_sudo tee /etc/apt/keyrings/mise-archive-keyring.gpg >/dev/null; then
 					echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.gpg arch=$repo_arch] https://mise.jdx.dev/deb stable main" | run_with_sudo tee /etc/apt/sources.list.d/mise.list
-					if run_with_sudo apt-get update && try_package_install "mise" "apt" "run_with_sudo apt-get install -y mise"; then
+					if apt_get_update && try_package_install "mise" "apt" "run_with_sudo apt-get -o DPkg::Lock::Timeout=600 install -y mise"; then
 						return 0
 					fi
 				fi
@@ -532,7 +557,7 @@ try_package_manager() {
 			return 0
 		fi
 	elif command -v apt-get >/dev/null 2>&1; then
-		if try_package_install "chezmoi" "apt" "run_with_sudo apt-get update && run_with_sudo apt-get install -y chezmoi"; then
+		if try_package_install "chezmoi" "apt" "apt_get_update && run_with_sudo apt-get -o DPkg::Lock::Timeout=600 install -y chezmoi"; then
 			return 0
 		fi
 	elif command -v dnf >/dev/null 2>&1; then
