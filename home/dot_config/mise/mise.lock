@@ -5806,6 +5806,23 @@ url = "https://cdn.getmoshi.app/hook/v0.4.68/moshi-hook_Darwin_x86_64.tar.gz"
 checksum = "sha256:866db5c0cdbe39b6c5515d43187890d93b03c9cdf379079f940c1b2e86a8c1c3"
 url = "https://cdn.getmoshi.app/hook/v0.4.68/moshi-hook_Darwin_x86_64.tar.gz"
 
+[[tools."http:herdr-core"]]
+version = "0.1.21"
+backend = "http:herdr-core"
+specifiers = ["0.1.21"]
+
+[tools."http:herdr-core"."platforms.macos-arm64"]
+checksum = "sha256:1ab38dd9270f63a8f794d6d60e8702eb0d1c85a72bda85d735e5eea43f05ffed"
+url = "https://releases.herdr.dev/core/0.1.21/herdr-core-macos-aarch64.tar.gz"
+
+[tools."http:herdr-core"."platforms.macos-x64"]
+checksum = "sha256:e377e1d342cddce0346da5b2f3c281b9701e4731c00024c7c5028265e77a217f"
+url = "https://releases.herdr.dev/core/0.1.21/herdr-core-macos-x86_64.tar.gz"
+
+[tools."http:herdr-core"."platforms.macos-x64-baseline"]
+checksum = "sha256:e377e1d342cddce0346da5b2f3c281b9701e4731c00024c7c5028265e77a217f"
+url = "https://releases.herdr.dev/core/0.1.21/herdr-core-macos-x86_64.tar.gz"
+
 [[tools.node]]
 version = "26.13.1"
 backend = "core:node"

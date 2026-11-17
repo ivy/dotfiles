@@ -175,6 +175,17 @@
       "extractVersionTemplate": "^v(?<version>.+)$"
     },
 
+    // herdr-core, an http: tool in mise config: the mise manager skips that
+    // backend. Artifacts live on releases.herdr.dev; the repo's tags track them.
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^home/dot_config/mise/config\\.toml$/"],
+      "matchStrings": ["\"http:herdr-core\" = \\{ version = \"(?<currentValue>[^\"]+)\""],
+      "depNameTemplate": "herdrdev/herdr-core",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+
     // mold, the linker mbx installs for dev builds, pinned per target triple
     {
       "customType": "regex",

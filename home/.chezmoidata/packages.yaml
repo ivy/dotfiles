@@ -94,6 +94,7 @@ packages:
 
       # Terminal
       - ghostty
+      - herdr-app  # its core, hc, is http:herdr-core in mise
 
   linux:
     dnf:

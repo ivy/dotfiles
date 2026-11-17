@@ -1,0 +1,6 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# herdr-core's `hc` name. A symlink to the mise shim would hand mise "hc" as
+# argv[0], which names no tool, so re-exec under the name mise installed.
+exec herdr-core "$@"
+{{ end -}}

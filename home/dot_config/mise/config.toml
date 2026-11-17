@@ -99,6 +99,11 @@ bun = "1.4.4"
 # glab: GitLab CLI. Ships releases on gitlab.com, not GitHub — the gitlab: backend
 # (not aqua:) is the appropriate fetcher here, unrelated to ADR-005's aqua concerns.
 "gitlab:gitlab-org/cli" = "1.131.0"
+# herdr-core (hc): terminal runtime behind the Herdr app (packages.yaml cask).
+# Releases ship only on releases.herdr.dev; checksums come from each version's
+# manifest. bin_path runs hc from inside its signed `Herdr Core.app` so macOS
+# privacy prompts attribute to Herdr Core. `hc` itself is ~/.local/bin/hc.
+"http:herdr-core" = { version = "0.1.21", os = ["macos"], url = 'https://releases.herdr.dev/core/{{ version }}/herdr-core-macos-{{ arch(arm64="aarch64", x64="x86_64") }}.tar.gz', checksum_url = 'https://releases.herdr.dev/core/{{ version }}/manifest.json', checksum_expr = '"sha256:" + filter(values(fromJSON(body).targets), { #.url == url })[0].sha256', bin_path = "Herdr Core.app/Contents/MacOS" }
 
 # pipx itself (prerequisite for any `pipx:` backend entries)
 pipx = "1.18.16"
