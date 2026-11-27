@@ -33,7 +33,14 @@ for label in net.ivyevans.qmd-reindex net.ivyevans.qmd-mcp net.ivyevans.cbm-rein
 
     # Boot the old job out first so a running agent picks up the new plist. This
     # fails when nothing is loaded yet, which is the normal first-run case.
+    # bootout returns before a running job has exited, and bootstrapping the
+    # label while it is still being torn down fails with EIO (exit 5), so wait
+    # for it to leave the domain.
     launchctl bootout "$domain/$label" 2>/dev/null || true
+    for _ in $(seq 1 30); do
+        launchctl print "$domain/$label" >/dev/null 2>&1 || break
+        sleep 1
+    done
     launchctl bootstrap "$domain" "$plist"
 
     echo "launchd agent $label loaded"
