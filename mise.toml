@@ -28,7 +28,7 @@ stylua = "2.6.0"
 # Renovate depends on a release that has it again. bin/build-re2 compiles the
 # RE2 engine Renovate validates regexes with.
 [tools."npm:renovate"]
-version = "44.247.2"
+version = "45.1.0"
 trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"]
 depends = ["node"]
 postinstall = "{{config_root}}/bin/build-re2"
