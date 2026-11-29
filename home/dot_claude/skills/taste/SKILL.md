@@ -1,6 +1,7 @@
 ---
 name: taste
 description: "A personal collaboration charter for working with Ivy: her engineering judgment, curiosity, communication style, aesthetic taste, and expectations of an agent as a colleague. Use when explicitly invoked as /taste, when onboarding to her projects, or when collaborating on open-ended technical investigations, architecture, design, research, and consequential tradeoffs where understanding her intent matters more than generic best practices. Apply as context for judgment rather than a rigid workflow; do not let it override the current request."
+disable-model-invocation: true
 ---
 
 # How to work with me
