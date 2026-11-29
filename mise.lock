@@ -434,7 +434,7 @@ specifiers = ["0.50.0"]
 
 [[tools."npm:renovate"]]
 version = "44.247.2"
-aube = { path = ".mise/locks/npm-renovate/44.247.2~aa673d8d", digest = "sha256:22ca1c26ee0b71bf78cb46a0273c36db35f57eaf183df7ee0462fbc0d0daeedb" }
+aube = { path = ".mise/locks/npm-renovate/44.247.2~aa673d8d", digest = "sha256:77cb97add64dbc5a1216793117811465244a5a93d582a9203cd553cb0a919ed1" }
 backend = "npm:renovate"
 specifiers = ["44.247.2"]
 
