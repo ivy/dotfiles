@@ -110,13 +110,6 @@
       "matchFileNames": ["home/dot_config/nvim/lazy-lock.json"],
       "groupName": "neovim plugins"
     },
-    // LazyVim installs blink.cmp from its latest release tag, but this manager
-    // tracks the main branch, where unreleased v2 needs a blink.lib dependency
-    // LazyVim does not declare. Hold the pin at the release tag.
-    {
-      "matchPackageNames": ["Saghen/blink.cmp"],
-      "enabled": false
-    },
     {
       "matchFileNames": ["home/.chezmoidata/tmux-plugins.yaml"],
       "groupName": "tmux plugins"
@@ -313,6 +306,14 @@
       "datasourceTemplate": "git-refs",
       "depNameTemplate": "Saghen/blink.cmp",
       "packageNameTemplate": "https://github.com/Saghen/blink.cmp"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^home/dot_config/nvim/lazy-lock\\.json$/"],
+      "matchStrings": ["\"blink\\.lib\":\\s*\\{[^}]*\"branch\":\\s*\"(?<currentValue>[^\"]+)\"[^}]*\"commit\":\\s*\"(?<currentDigest>[a-f0-9]{40})\""],
+      "datasourceTemplate": "git-refs",
+      "depNameTemplate": "saghen/blink.lib",
+      "packageNameTemplate": "https://github.com/saghen/blink.lib"
     },
     {
       "customType": "regex",
