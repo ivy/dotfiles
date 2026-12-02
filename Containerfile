@@ -132,7 +132,13 @@ RUN --mount=type=cache,target=/tmp/mise-data,uid=10000,gid=10000 \
         --promptString "1Password ref for Buildkite=" \
         --promptString "1Password ref for ngrok=" \
         --promptString "Obsidian vault path (absolute)=/home/agent/Documents" \
+        --promptBool "Set up Moshi (mobile terminal daemon and agent hooks)=true" \
     && mkdir -p /home/agent/.local/share/mise \
     && cp -a /tmp/mise-data/. /home/agent/.local/share/mise/
+
+# moshi-hook writes its own absolute path into each agent's hooks, and during
+# the apply above that path is under the /tmp/mise-data cache mount, which is
+# gone at runtime. Reinstall them from the binary's place in the image.
+RUN "$(mise which moshi-hook)" install --target claude,codex,opencode </dev/null
 
 CMD ["zsh", "-l"]
