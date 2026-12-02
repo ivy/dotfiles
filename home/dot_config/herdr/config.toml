@@ -80,10 +80,14 @@ next_tab = ["prefix+n", "alt+l"]
 # A binding set here silently empties whichever default held the same key —
 # `herdr config check` reports nothing, so the in-app keybinding help (prefix+?)
 # is the only way to confirm what is live.
-swap_pane_left = "prefix+alt+h"
+#
+# prefix+{ and prefix+} are where tmux hands reach for a swap. tmux's own
+# defaults swap by pane index; here they take the horizontal pair, which is the
+# split prefix+| makes.
+swap_pane_left = ["prefix+alt+h", "prefix+{"]
 swap_pane_down = "prefix+alt+j"
 swap_pane_up = "prefix+alt+k"
-swap_pane_right = "prefix+alt+l"
+swap_pane_right = ["prefix+alt+l", "prefix+}"]
 
 # tmux: bind , rename-window   (a tmux window is a herdr tab)
 #       bind $ rename-session  (a tmux session is a herdr Space)
