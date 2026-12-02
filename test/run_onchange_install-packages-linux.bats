@@ -76,8 +76,8 @@ EOF
 	# Should be a valid shell script
 	assert_script_structure "$output"
 
-	# Should have apt-get install path
-	[[ "$output" == *"apt-get install"* ]]
+	# Should have apt-get install path, waiting on the dpkg lock
+	[[ "$output" == *"apt-get -o DPkg::Lock::Timeout=600 install -y"* ]]
 
 	# Should have apt-get update
 	[[ "$output" == *"apt-get update"* ]]
