@@ -19,7 +19,7 @@
 #     --secret id=github_token,env=GITHUB_TOKEN \
 #     -t dotfiles .
 
-FROM registry.fedoraproject.org/fedora:latest@sha256:79a29f94101a104e1710b8b512df2b31121d9b2fa3963f925e0a939fd9154800
+FROM registry.fedoraproject.org/fedora:latest@sha256:e61010c2e5b14f0805903f20f7f91d336c1a9fd9ecd064b9bc0821a4f2e968e3
 
 # =============================================================================
 # Layer: system packages
