@@ -25,3 +25,10 @@ Library/**
 Library/LaunchAgents/app.getmoshi.moshi-hook.plist
 .claude/rules/moshi.md
 {{ end }}
+
+# horizon's address names the private tailnet, so it lives in machine-local
+# data.horizon.address rather than this public repo.
+{{ if not (dig "horizon" "address" "" .) }}
+.config/horizon
+.config/horizon/**
+{{ end }}

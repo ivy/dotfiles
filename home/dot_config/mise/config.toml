@@ -100,6 +100,9 @@ java = "temurin-25.0.5.1+2.0.LTS"
 # skift: agent-first project management on a DAG. The skift@skift Claude Code
 # plugin (claude-extensions.yaml) runs this binary as its MCP server.
 "github:steading-ai/skift" = "0.4.0-rc.2"
+# horizon: exploration and strategic direction, served on the tailnet. The
+# horizon@horizon Claude Code plugin runs this binary as its MCP server.
+"github:steading-ai/horizon" = "0.2.0"
 "github:yt-dlp/yt-dlp" = { version = "2026.10.26", rename_exe = "yt-dlp" }
 # glab: GitLab CLI. Ships releases on gitlab.com, not GitHub — the gitlab: backend
 # (not aqua:) is the appropriate fetcher here, unrelated to ADR-005's aqua concerns.

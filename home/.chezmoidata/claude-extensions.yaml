@@ -25,6 +25,8 @@ claudeExtensions:
       repo: tobi/qmd
     - name: skift
       repo: steading-ai/skift
+    - name: horizon
+      repo: steading-ai/horizon
 
   # Plugins to install at user scope: claude plugin install <name>@<marketplace>
   plugins:
@@ -38,6 +40,9 @@ claudeExtensions:
     # Registers the skift MCP server (`skift mcp`) itself; the binary is
     # github:steading-ai/skift in the mise config.
     - skift@skift
+    # Registers the horizon MCP server (`horizon mcp`); the binary is
+    # github:steading-ai/horizon in the mise config.
+    - horizon@horizon
 
   # MCP servers to add at user scope: claude mcp add -s user [-t <transport>] <name> <url|command>
   # Private/internal servers live in machine-local claudeExtensionsExtra.

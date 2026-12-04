@@ -5574,6 +5574,69 @@ checksum_source = "mise-versions"
 url = "https://github.com/starship/starship/releases/download/v1.27.0/starship-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/starship/starship/releases/assets/650074470"
 
+[[tools."github:steading-ai/horizon"]]
+version = "0.2.0"
+backend = "github:steading-ai/horizon"
+specifiers = ["0.2.0"]
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
+
+[tools."github:steading-ai/horizon"."platforms.linux-arm64"]
+checksum = "sha256:c720bd4542e8fc74ee991bb5f4ae10f1cd5f4a93d79c40d425a3ee96b358ad00"
+url = "https://github.com/steading-ai/horizon/releases/download/v0.2.0/horizon_0.2.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/horizon/releases/assets/830042990"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/horizon"."platforms.linux-arm64-musl"]
+checksum = "sha256:c720bd4542e8fc74ee991bb5f4ae10f1cd5f4a93d79c40d425a3ee96b358ad00"
+url = "https://github.com/steading-ai/horizon/releases/download/v0.2.0/horizon_0.2.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/horizon/releases/assets/830042990"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/horizon"."platforms.linux-x64"]
+checksum = "sha256:e18fe475e9247592ea982233c95a6604485448ae924665b817ee8b5424265708"
+url = "https://github.com/steading-ai/horizon/releases/download/v0.2.0/horizon_0.2.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/horizon/releases/assets/830042978"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/horizon"."platforms.linux-x64-baseline"]
+checksum = "sha256:e18fe475e9247592ea982233c95a6604485448ae924665b817ee8b5424265708"
+url = "https://github.com/steading-ai/horizon/releases/download/v0.2.0/horizon_0.2.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/horizon/releases/assets/830042978"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/horizon"."platforms.linux-x64-musl"]
+checksum = "sha256:e18fe475e9247592ea982233c95a6604485448ae924665b817ee8b5424265708"
+url = "https://github.com/steading-ai/horizon/releases/download/v0.2.0/horizon_0.2.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/horizon/releases/assets/830042978"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/horizon"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:e18fe475e9247592ea982233c95a6604485448ae924665b817ee8b5424265708"
+url = "https://github.com/steading-ai/horizon/releases/download/v0.2.0/horizon_0.2.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/horizon/releases/assets/830042978"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/horizon"."platforms.macos-arm64"]
+checksum = "sha256:8dd4cb7551225130e499f9d9346ac34ae66241a32ed0cc01451f941999300258"
+url = "https://github.com/steading-ai/horizon/releases/download/v0.2.0/horizon_0.2.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/horizon/releases/assets/830042948"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/horizon"."platforms.macos-x64"]
+checksum = "sha256:7f8717f7c47d7a47da2bde7835db0ebd2242b6e255f4ac2cf07ba46484f09c3a"
+url = "https://github.com/steading-ai/horizon/releases/download/v0.2.0/horizon_0.2.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/horizon/releases/assets/830042916"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/horizon"."platforms.macos-x64-baseline"]
+checksum = "sha256:7f8717f7c47d7a47da2bde7835db0ebd2242b6e255f4ac2cf07ba46484f09c3a"
+url = "https://github.com/steading-ai/horizon/releases/download/v0.2.0/horizon_0.2.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/horizon/releases/assets/830042916"
+provenance = "github-attestations"
+
 [[tools."github:steading-ai/skift"]]
 version = "0.4.0-rc.2"
 backend = "github:steading-ai/skift"
