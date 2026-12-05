@@ -7,10 +7,10 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v5.4.0'
+        - 'jdx/mise-action@v5.5.0'
     '.github/workflows/claude.yml':
         - 'actions/checkout@v7.0.1'
-        - 'anthropics/claude-code-action@v1.0.291'
+        - 'anthropics/claude-code-action@v1.0.292'
     '.github/workflows/container.yml':
         - 'actions/attest-build-provenance@v4.2.2'
         - 'actions/checkout@v7.0.1'
@@ -48,9 +48,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'anthropics/claude-code-action@v1.0.291':
-        ref: 'v1.0.291'
-        commit: 'sha1-b316733c35db57a22f891345e735bf74e2ed4ac8'
+    'anthropics/claude-code-action@v1.0.292':
+        ref: 'v1.0.292'
+        commit: 'sha1-9f8ede8e419ef9c96137a6e6da7e943d25a08412'
         owner_id: 76263028
         repo_id: 986421638
         uses:
@@ -75,9 +75,9 @@ dependencies:
         commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
-    'jdx/mise-action@v5.4.0':
-        ref: 'v5.4.0'
-        commit: 'sha1-3277a0f272901982804abc53abd93520db809be4'
+    'jdx/mise-action@v5.5.0':
+        ref: 'v5.5.0'
+        commit: 'sha1-7e2b3c3d1450331892809a84e22e30e3f52c1e92'
         owner_id: 216188
         repo_id: 738284564
     'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6':
