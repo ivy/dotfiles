@@ -279,8 +279,8 @@ packages:
     resolution: {integrity: sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==}
     engines: {node: '>=12'}
 
-  cmake-js@8.0.0:
-    resolution: {integrity: sha512-YbUP88RDwCvoQkZhRtGURYm9RIpWdtvZuhT87fKNoLjk8kIFIFeARpKfuZQGdwfH99GZpUmqSfcDrK62X7lTgg==}
+  cmake-js@8.0.1:
+    resolution: {integrity: sha512-FAhCg8Yl9SzUudMEe4HZK5RqaHW9uigtTlqI7FxcpX5ahuPpUeBxcY+W4hMHsEWLm/8zP0XpGjO47HSpuW2Z+A==}
     engines: {node: ^20.17.0 || >=22.9.0}
     hasBin: true
 
@@ -963,7 +963,7 @@ snapshots:
       strip-ansi: 6.0.1
       wrap-ansi: 7.0.0
 
-  cmake-js@8.0.0:
+  cmake-js@8.0.1:
     dependencies:
       debug: 4.4.3
       fs-extra: 11.4.1
@@ -1150,7 +1150,7 @@ snapshots:
       bytes: 3.1.2
       chalk: 5.6.2
       chmodrp: 1.0.2
-      cmake-js: 8.0.0
+      cmake-js: 8.0.1
       cross-spawn: 7.1.2
       env-var: 7.5.0
       filenamify: 6.0.0
