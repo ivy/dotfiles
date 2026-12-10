@@ -5783,45 +5783,45 @@ checksum = "sha256:e0fb56a1ed6209bfff082ad78344e2b5847fbe3122db55df355d5bbb4c2a8
 url = "https://releases.herdr.dev/core/0.1.23/herdr-core-macos-x86_64.tar.gz"
 
 [[tools."http:moshi-hook"]]
-version = "0.4.77"
+version = "0.4.78"
 backend = "http:moshi-hook"
 specifiers = ["latest"]
 
 [tools."http:moshi-hook"."platforms.linux-arm64"]
-checksum = "sha256:35175e81512311a65654c629ffc7eb5bdf111d6c40c379c4a453ceda72837a3d"
-url = "https://cdn.getmoshi.app/hook/v0.4.77/moshi-hook_Linux_arm64.tar.gz"
+checksum = "sha256:2465372b4de4dd94de611f7399bcd10c099266fd0079b90d456cfa5b9234c99a"
+url = "https://cdn.getmoshi.app/hook/v0.4.78/moshi-hook_Linux_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-arm64-musl"]
-checksum = "sha256:35175e81512311a65654c629ffc7eb5bdf111d6c40c379c4a453ceda72837a3d"
-url = "https://cdn.getmoshi.app/hook/v0.4.77/moshi-hook_Linux_arm64.tar.gz"
+checksum = "sha256:2465372b4de4dd94de611f7399bcd10c099266fd0079b90d456cfa5b9234c99a"
+url = "https://cdn.getmoshi.app/hook/v0.4.78/moshi-hook_Linux_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64"]
-checksum = "sha256:a92f7b9dcc1411a7d2a354f6d0292b3a4d41455fbe51962e2a5b321ba890c85d"
-url = "https://cdn.getmoshi.app/hook/v0.4.77/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:d89bd77e9d40ef903ee9603bb73e454bdb7094f5b187e34962d36ee7914ae2f4"
+url = "https://cdn.getmoshi.app/hook/v0.4.78/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-baseline"]
-checksum = "sha256:a92f7b9dcc1411a7d2a354f6d0292b3a4d41455fbe51962e2a5b321ba890c85d"
-url = "https://cdn.getmoshi.app/hook/v0.4.77/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:d89bd77e9d40ef903ee9603bb73e454bdb7094f5b187e34962d36ee7914ae2f4"
+url = "https://cdn.getmoshi.app/hook/v0.4.78/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-musl"]
-checksum = "sha256:a92f7b9dcc1411a7d2a354f6d0292b3a4d41455fbe51962e2a5b321ba890c85d"
-url = "https://cdn.getmoshi.app/hook/v0.4.77/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:d89bd77e9d40ef903ee9603bb73e454bdb7094f5b187e34962d36ee7914ae2f4"
+url = "https://cdn.getmoshi.app/hook/v0.4.78/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:a92f7b9dcc1411a7d2a354f6d0292b3a4d41455fbe51962e2a5b321ba890c85d"
-url = "https://cdn.getmoshi.app/hook/v0.4.77/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:d89bd77e9d40ef903ee9603bb73e454bdb7094f5b187e34962d36ee7914ae2f4"
+url = "https://cdn.getmoshi.app/hook/v0.4.78/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-arm64"]
-checksum = "sha256:1710ae25369bebd309a64c89e6f8103957fb74060a97481ee8a9799666cf342e"
-url = "https://cdn.getmoshi.app/hook/v0.4.77/moshi-hook_Darwin_arm64.tar.gz"
+checksum = "sha256:17e372c87f61f4c7d03368b050c543ae146d48e6edd0fcb6912252153ebd7c4f"
+url = "https://cdn.getmoshi.app/hook/v0.4.78/moshi-hook_Darwin_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-x64"]
-checksum = "sha256:c05ce3355906f73f622e1731756e10687c482cd715a0b793ce68d868279fe180"
-url = "https://cdn.getmoshi.app/hook/v0.4.77/moshi-hook_Darwin_x86_64.tar.gz"
+checksum = "sha256:2c5cd1bbe75f01434d5ce7a74ff4ef2b8136821d849f1b917ce845c579ff33d6"
+url = "https://cdn.getmoshi.app/hook/v0.4.78/moshi-hook_Darwin_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-x64-baseline"]
-checksum = "sha256:c05ce3355906f73f622e1731756e10687c482cd715a0b793ce68d868279fe180"
-url = "https://cdn.getmoshi.app/hook/v0.4.77/moshi-hook_Darwin_x86_64.tar.gz"
+checksum = "sha256:2c5cd1bbe75f01434d5ce7a74ff4ef2b8136821d849f1b917ce845c579ff33d6"
+url = "https://cdn.getmoshi.app/hook/v0.4.78/moshi-hook_Darwin_x86_64.tar.gz"
 
 [[tools.node]]
 version = "26.13.1"
