@@ -120,7 +120,7 @@ fetch_piece() {
 	got=$(ssh_run "$PGET_REMOTE" \
 		"dd if=$(shell_quote "$PGET_RFILE") bs=1M skip=$((idx * PGET_PIECE_MIB)) count=$PGET_PIECE_MIB status=none" |
 		dd of="$PGET_OUT" bs=1M seek=$((idx * PGET_PIECE_MIB)) conv=notrunc 2>&1 |
-		awk '/bytes/ {print $1}') || true
+		awk '$2 ~ /^bytes?$/ {print $1}') || true
 
 	if [[ "$got" == "$want" ]]; then
 		printf '%s' "$want" >"$marker"

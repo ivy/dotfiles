@@ -140,7 +140,7 @@ push_piece() {
 		got=$(dd if="$src" bs=1M skip=$((idx * PPUT_PIECE_MIB)) count="$PPUT_PIECE_MIB" status=none |
 			ssh_run "$PPUT_REMOTE" \
 				"dd of=$(shell_quote "$rfile") bs=1M seek=$((idx * PPUT_PIECE_MIB)) conv=notrunc 2>&1 >/dev/null" 2>/dev/null |
-			awk '/bytes/ {print $1}') || true
+			awk '$2 ~ /^bytes?$/ {print $1}') || true
 		if [[ "$got" == "$want" ]]; then
 			printf '%s' "$want" >"$marker"
 			return 0
