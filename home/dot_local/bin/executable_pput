@@ -1,0 +1,470 @@
+#!/usr/bin/env bash
+# Resumable parallel upload over SSH, with end-to-end verification: pget's
+# counterpart, for when only this side can open a connection to the other.
+#
+# The transfer splits every file into fixed pieces and pushes several at once,
+# for the same reason pget pulls several at once: one SSH stream fills only a
+# channel window per round trip, which leaves a long path mostly idle. The
+# pieces of all the files share one pool, so the streams stay busy across file
+# boundaries instead of draining at the end of each file.
+#
+# Before sending a file that already exists on the far side at the same size,
+# pput hashes its pieces on both ends and sends only the ones that differ. That
+# makes a second run over a rebuilt tree a diff: unchanged files cost a hash on
+# each end, changed ones only the pieces that changed. Pieces are recorded
+# locally as they land, so an interrupted run resumes where it stopped.
+
+set -o errexit -o nounset -o pipefail
+
+readonly DEFAULT_STREAMS=16
+readonly DEFAULT_PIECE_MIB=128
+readonly MIB=1048576
+# Enough consecutive empty passes to outlast a router reboot or a wifi-to-
+# ethernet switch, while still terminating on a genuinely dead host.
+readonly MAX_STALLED_PASSES=12
+readonly MAX_BACKOFF_SECONDS=120
+readonly BACKOFF_STEP_SECONDS=15
+# Each piece opens its own connection, so many streams keep several handshakes
+# in flight at once, and sshd's MaxStartups drops some of them before
+# authentication. A short jittered retry recovers those without waiting for
+# the next pass.
+readonly PIECE_ATTEMPTS=4
+
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+readonly SELF
+readonly STATE_ROOT="${XDG_STATE_HOME:-$HOME/.local/state}/pput"
+
+usage() {
+	cat <<'EOF'
+Usage: pput [options] local-path [user@]host:remote-path
+
+Copy a large file, or a directory of them, to a host over SSH using several
+concurrent streams. Resumable, verified piece-by-piece against the source, and
+sends only the pieces that differ from what is already there.
+
+remote-path names the copy. A file whose remote-path is an existing directory,
+or ends in /, goes inside it under its own name. A directory's remote-path is
+always the copy itself, so the same command run again updates the same tree;
+its regular files are copied with their relative paths, symlinks and empty
+directories are not. Paths may not contain tabs or newlines.
+
+Options:
+  -j, --streams N     concurrent streams (default 16)
+  -p, --piece MIB     piece size in MiB (default 128)
+  -c, --check         verify the remote copy, transfer nothing
+  -n, --no-verify     skip verification after transfer
+  -h, --help          this message
+
+Examples:
+  pput ~/Downloads/film.mkv host:/srv/media/
+  pput -j 32 /data/dump host:Games/dump    # creates or updates Games/dump
+  pput --check /data/dump host:Games/dump
+EOF
+}
+
+die() {
+	printf 'pput: %s\n' "$1" >&2
+	exit 1
+}
+
+# Quote a path for the remote shell. Filenames routinely carry spaces, and the
+# remote command is a string the login shell re-parses, not an argv vector.
+shell_quote() {
+	printf "'%s'" "${1//\'/\'\\\'\'}"
+}
+
+# GNU and BSD stat spell this differently and neither accepts the other's flag.
+# shellcheck disable=SC2016 # $1 is for the inner shell, not this one
+readonly SIZE_SNIPPET='stat -c %s "$1" 2>/dev/null || stat -f %z "$1"'
+# shellcheck disable=SC2016
+readonly MTIME_SNIPPET='stat -c %Y "$1" 2>/dev/null || stat -f %m "$1"'
+
+# Picks a sha256 pipeline and exports it as PPUT_HASH. Both ends run this same
+# snippet, so their choices cannot drift apart, and both fail loudly rather
+# than emit empty digests that would read as corruption.
+read -r -d '' HASH_SELECT <<'SNIPPET' || true
+if command -v openssl >/dev/null 2>&1; then
+	PPUT_HASH='openssl dgst -sha256 | sed "s/.*= *//"'
+elif command -v sha256sum >/dev/null 2>&1; then
+	PPUT_HASH='sha256sum | cut -d" " -f1'
+elif command -v shasum >/dev/null 2>&1; then
+	PPUT_HASH='shasum -a 256 | cut -d" " -f1'
+else
+	echo 'pput: no sha256 tool found (openssl, sha256sum or shasum)' >&2
+	exit 1
+fi
+export PPUT_HASH
+SNIPPET
+readonly HASH_SELECT
+
+# Workers inherit PPUT_HASH, so they skip the lookup.
+[[ -n "${PPUT_HASH:-}" ]] || eval "$HASH_SELECT"
+
+local_size() { sh -c "$SIZE_SNIPPET" _ "$1"; }
+local_mtime() { sh -c "$MTIME_SNIPPET" _ "$1"; }
+hash_stdin() { eval "$PPUT_HASH"; }
+pieces_of() { printf '%d' $((($1 + PPUT_PIECE_MIB * MIB - 1) / (PPUT_PIECE_MIB * MIB))); }
+
+ssh_run() {
+	ssh -o BatchMode=yes -o Compression=no -o ControlMaster=no \
+		-o ServerAliveInterval=15 -o ServerAliveCountMax=8 \
+		-o ConnectTimeout=20 "$@"
+}
+
+# The manifest is one line per file being sent, tab-separated:
+# size, state directory, local path, remote path. Workers look their file up
+# by line number, so a piece travels through xargs as two small integers.
+manifest_entry() {
+	sed -n "$(($1 + 1))p" "$PPUT_MANIFEST"
+}
+
+# Read one piece of a local file and write it into the remote file at the
+# matching offset. Runs as a child of xargs, one process per piece.
+push_piece() {
+	local file="$1" idx="$2" size state src rfile
+	IFS=$'\t' read -r size state src rfile < <(manifest_entry "$file")
+	local marker="$state/$idx"
+	[[ -f "$marker" ]] && return 0
+
+	local offset=$((idx * PPUT_PIECE_MIB * MIB))
+	local want=$((PPUT_PIECE_MIB * MIB))
+	((offset + want > size)) && want=$((size - offset))
+
+	# The remote dd reports the byte count it wrote; a stream that dies
+	# mid-piece yields a short count, which is what tells a complete piece from
+	# a truncated one. Writes land at a fixed offset, so short reads from the
+	# pipe stay contiguous, out-of-order pieces are safe, and a retry simply
+	# overwrites what the failed attempt left.
+	local got attempt
+	for ((attempt = 1; attempt <= PIECE_ATTEMPTS; attempt++)); do
+		got=$(dd if="$src" bs=1M skip=$((idx * PPUT_PIECE_MIB)) count="$PPUT_PIECE_MIB" status=none |
+			ssh_run "$PPUT_REMOTE" \
+				"dd of=$(shell_quote "$rfile") bs=1M seek=$((idx * PPUT_PIECE_MIB)) conv=notrunc 2>&1 >/dev/null" 2>/dev/null |
+			awk '/bytes/ {print $1}') || true
+		if [[ "$got" == "$want" ]]; then
+			printf '%s' "$want" >"$marker"
+			return 0
+		fi
+		sleep $((attempt + RANDOM % 3))
+	done
+	printf 'pput: %s: piece %d incomplete (%s of %d bytes)\n' "$rfile" "$idx" "${got:-0}" "$want" >&2
+	return 1
+}
+
+# Hash one piece of PPUT_SRC. Also an xargs child.
+hash_piece() {
+	local idx="$1"
+	local digest
+	digest=$(dd if="$PPUT_SRC" bs=1M skip=$((idx * PPUT_PIECE_MIB)) \
+		count="$PPUT_PIECE_MIB" status=none 2>/dev/null | hash_stdin)
+	printf '%s %s\n' "$idx" "$digest"
+}
+
+# Sizes of many remote paths in one round trip, one line each in the order
+# given, "-" for a path that does not exist.
+remote_sizes() {
+	printf '%s\n' "$@" | ssh_run "$PPUT_REMOTE" \
+		"while IFS= read -r p; do s=\$(sh -c $(shell_quote "$SIZE_SNIPPET") _ \"\$p\" 2>/dev/null) || s=-; echo \"\${s:--}\"; done"
+}
+
+# Make each remote file exist at exactly its source's size, keeping whatever
+# it already holds: pieces already written are what a resume relies on, and a
+# longer stale file must not keep its tail. One round trip for all of them.
+remote_prepare() {
+	local size state src rfile
+	while IFS=$'\t' read -r size state src rfile; do
+		printf 'mkdir -p %s && touch %s && truncate -s %d %s || exit 1\n' \
+			"$(shell_quote "$(dirname "$rfile")")" "$(shell_quote "$rfile")" "$size" "$(shell_quote "$rfile")"
+	done <"$PPUT_MANIFEST" | ssh_run "$PPUT_REMOTE" sh -s
+}
+
+# Every piece of every file in the manifest that has no marker yet, as
+# "file piece" lines.
+missing_pieces() {
+	local n=0 size state src rfile i pieces
+	while IFS=$'\t' read -r size state src rfile; do
+		pieces=$(pieces_of "$size")
+		for ((i = 0; i < pieces; i++)); do
+			[[ -f "$state/$i" ]] || printf '%d %d\n' "$n" "$i"
+		done
+		n=$((n + 1))
+	done <"$PPUT_MANIFEST"
+}
+
+transfer() {
+	local stalled=0 pass=0 remaining todo before
+
+	while :; do
+		todo=$(missing_pieces)
+		remaining=$(printf '%s' "$todo" | grep -c . || true)
+		((remaining == 0)) && break
+		pass=$((pass + 1))
+		((pass == 1)) || printf 'pput: pass %d, %d pieces to send\n' "$pass" "$remaining" >&2
+		before=$remaining
+
+		printf '%s\n' "$todo" |
+			xargs -P "$PPUT_STREAMS" -n 2 "$SELF" --push-piece || true
+
+		remaining=$(missing_pieces | grep -c . || true)
+		if ((remaining >= before)); then
+			stalled=$((stalled + 1))
+			((stalled >= MAX_STALLED_PASSES)) &&
+				die "no progress after $stalled passes; run again to resume"
+			local backoff=$((stalled * BACKOFF_STEP_SECONDS))
+			((backoff > MAX_BACKOFF_SECONDS)) && backoff=$MAX_BACKOFF_SECONDS
+			printf 'pput: no progress, retrying in %ds\n' "$backoff" >&2
+			sleep "$backoff"
+		else
+			stalled=0
+		fi
+	done
+}
+
+# Runs on the remote after HASH_SELECT, reading the same PPUT_HASH it exports.
+read -r -d '' REMOTE_HASH_BODY <<'SNIPPET' || true
+f=$1 n=$2 m=$3 j=$4
+seq 0 $((n - 1)) | xargs -P "$j" -I@ sh -c '
+	d=$(dd if="$2" bs=1M skip=$(( $1 * $3 )) count=$3 status=none 2>/dev/null | eval "$PPUT_HASH")
+	printf "%s %s\n" "$1" "$d"' _ @ "$f" "$m"
+SNIPPET
+readonly REMOTE_HASH_BODY
+
+# Compare per-piece digests of one file, computed concurrently on both ends,
+# and record exactly the pieces that agree: a matching piece is marked done in
+# state, any other is left for transfer to send. Sets PPUT_BAD to the count
+# that differ and succeeds when none do.
+compare_pieces() {
+	local src="$1" rfile="$2" size="$3" state="$4"
+	local pieces tmp
+	pieces=$(pieces_of "$size")
+	tmp=$(mktemp -d)
+	# shellcheck disable=SC2064 # expand tmp now, not at trap time
+	trap "rm -rf '$tmp'" RETURN
+
+	ssh_run "$PPUT_REMOTE" \
+		"bash -s $(shell_quote "$rfile") $pieces $PPUT_PIECE_MIB $PPUT_STREAMS" \
+		>"$tmp/remote" 2>"$tmp/err" <<REMOTE &
+$HASH_SELECT
+$REMOTE_HASH_BODY
+REMOTE
+	local remote_pid=$!
+
+	seq 0 $((pieces - 1)) |
+		PPUT_SRC="$src" xargs -P "$PPUT_STREAMS" -I{} "$SELF" --hash-piece {} >"$tmp/local"
+	wait "$remote_pid" || true
+
+	[[ -s "$tmp/remote" ]] || die "remote hashing failed for $rfile: $(head -1 "$tmp/err")"
+
+	sort -n "$tmp/remote" -o "$tmp/remote"
+	sort -n "$tmp/local" -o "$tmp/local"
+
+	local idx good=0
+	mkdir -p "$state"
+	rm -f "$state"/[0-9]*
+	for idx in $(join -j1 "$tmp/remote" "$tmp/local" | awk '$2 == $3 {print $1}'); do
+		printf 'v' >"$state/$idx"
+		good=$((good + 1))
+	done
+	PPUT_BAD=$((pieces - good))
+	((PPUT_BAD == 0))
+}
+
+main() {
+	local streams=$DEFAULT_STREAMS piece=$DEFAULT_PIECE_MIB
+	local check_only=false do_verify=true src='' target=''
+
+	while (($# > 0)); do
+		case "$1" in
+		-j | --streams)
+			streams="${2:-}"
+			shift 2
+			;;
+		-p | --piece)
+			piece="${2:-}"
+			shift 2
+			;;
+		-c | --check)
+			check_only=true
+			shift
+			;;
+		-n | --no-verify)
+			do_verify=false
+			shift
+			;;
+		-h | --help)
+			usage
+			exit 0
+			;;
+		-*) die "unknown option: $1" ;;
+		*)
+			if [[ -z "$src" ]]; then src="$1"; else target="$1"; fi
+			shift
+			;;
+		esac
+	done
+
+	[[ -n "$src" && -n "$target" ]] || {
+		usage >&2
+		exit 1
+	}
+	[[ -e "$src" ]] || die "no such file or directory: $src"
+	[[ "$target" == *:* ]] || die "target must be [user@]host:path"
+	if ! [[ "$streams" =~ ^[0-9]+$ ]] || ((streams < 1)); then
+		die "--streams must be a positive integer"
+	fi
+	if ! [[ "$piece" =~ ^[0-9]+$ ]] || ((piece < 1)); then
+		die "--piece must be a positive integer"
+	fi
+
+	PPUT_REMOTE="${target%%:*}"
+	local rpath="${target#*:}"
+	[[ -n "$rpath" ]] || die "target must be [user@]host:path"
+	PPUT_STREAMS="$streams"
+	PPUT_PIECE_MIB="$piece"
+	export PPUT_REMOTE PPUT_STREAMS PPUT_PIECE_MIB
+
+	src="${src%/}"
+	# Only a file goes inside an existing directory: a directory that did so
+	# would land one level deeper on every run after the first.
+	local base="${rpath%/}"
+	if [[ -f "$src" ]] && { [[ "$rpath" == */ ]] ||
+		ssh_run "$PPUT_REMOTE" "test -d $(shell_quote "$rpath")"; }; then
+		base="${rpath%/}/$(basename "$src")"
+	fi
+
+	# Local and remote paths of every file, in a stable order.
+	local -a locals=() remotes=()
+	if [[ -f "$src" ]]; then
+		locals=("$src")
+		remotes=("$base")
+	else
+		[[ -d "$src" ]] || die "not a regular file or directory: $src"
+		local links
+		links=$(find "$src" -type l | wc -l)
+		((links == 0)) || printf 'pput: skipping %d symlinks\n' "$links" >&2
+		local f
+		while IFS= read -r -d '' f; do
+			locals+=("$f")
+			remotes+=("$base/${f#"$src"/}")
+		done < <(find "$src" -type f -print0 | sort -z)
+	fi
+	local total=${#locals[@]}
+	local p
+	for p in "${locals[@]}" "${remotes[@]}"; do
+		[[ "$p" != *$'\t'* && "$p" != *$'\n'* ]] || die "path contains a tab or newline: $p"
+	done
+
+	mkdir -p "$STATE_ROOT"
+	PPUT_MANIFEST=$(mktemp "$STATE_ROOT/manifest.XXXXXX")
+	export PPUT_MANIFEST
+	# shellcheck disable=SC2064 # expand now, not at trap time
+	trap "rm -f '$PPUT_MANIFEST'" EXIT
+	# bash runs the EXIT trap on a signal only if the signal is trapped too.
+	trap 'exit 130' INT
+	trap 'exit 143' TERM
+
+	local -a rsizes=()
+	mapfile -t rsizes < <(remote_sizes "${remotes[@]}")
+	((${#rsizes[@]} == total)) || die "cannot read remote sizes from $PPUT_REMOTE"
+
+	printf 'pput: %s -> %s:%s (%d files, %d streams)\n' "$src" "$PPUT_REMOTE" "$base" "$total" "$streams" >&2
+
+	# Decide what each file needs. State is keyed on the destination and on the
+	# source's identity, so a changed source never inherits stale markers.
+	local i size mtime key state unchanged=0 failed=0 send_bytes=0
+	local -a sent=()
+	for ((i = 0; i < total; i++)); do
+		size=$(local_size "${locals[i]}")
+		mtime=$(local_mtime "${locals[i]}")
+		key=$(printf '%s\n' "$PPUT_REMOTE" "${remotes[i]}" \
+			"$(cd "$(dirname "${locals[i]}")" && pwd)/$(basename "${locals[i]}")" "$size" "$mtime" | hash_stdin)
+		state="$STATE_ROOT/$key"
+
+		if [[ "$check_only" == true ]]; then
+			if [[ "${rsizes[i]}" != "$size" ]]; then
+				printf 'pput: %s: remote size %s, local %d\n' "${remotes[i]}" "${rsizes[i]}" "$size" >&2
+				failed=$((failed + 1))
+			elif ((size > 0)); then
+				local tmpstate
+				tmpstate=$(mktemp -d "$STATE_ROOT/check.XXXXXX")
+				compare_pieces "${locals[i]}" "${remotes[i]}" "$size" "$tmpstate" || {
+					printf 'pput: %s: %d of %d pieces differ\n' "${remotes[i]}" "$PPUT_BAD" "$(pieces_of "$size")" >&2
+					failed=$((failed + 1))
+				}
+				rm -rf "$tmpstate"
+			fi
+			continue
+		fi
+
+		# A fresh start against a remote file of the same size may be a re-run
+		# over something already sent, or a rebuild that changed a few pieces:
+		# compare before sending anything.
+		if [[ ! -d "$state" ]] && [[ "${rsizes[i]}" == "$size" ]]; then
+			if ((size == 0)) || compare_pieces "${locals[i]}" "${remotes[i]}" "$size" "$state"; then
+				rm -rf "$state"
+				unchanged=$((unchanged + 1))
+				continue
+			fi
+		fi
+		mkdir -p "$state"
+		printf '%d\t%s\t%s\t%s\n' "$size" "$state" "${locals[i]}" "${remotes[i]}" >>"$PPUT_MANIFEST"
+		sent+=("$i")
+		send_bytes=$((send_bytes + size))
+	done
+
+	if [[ "$check_only" == true ]]; then
+		((failed == 0)) || die "$failed of $total files differ"
+		printf 'pput: verified %d files\n' "$total"
+		return 0
+	fi
+
+	local pending
+	pending=$(missing_pieces | grep -c . || true)
+	printf 'pput: %d unchanged, %d to send (%d bytes, %d pieces still to go)\n' \
+		"$unchanged" "${#sent[@]}" "$send_bytes" "$pending" >&2
+
+	if ((${#sent[@]} > 0)); then
+		remote_prepare || die "cannot create the remote files"
+		transfer
+
+		local -a finals=() sent_remotes=()
+		for i in "${sent[@]}"; do sent_remotes+=("${remotes[i]}"); done
+		mapfile -t finals < <(remote_sizes "${sent_remotes[@]}")
+
+		local n=0 rsize lsize lstate lsrc lrfile
+		while IFS=$'\t' read -r lsize lstate lsrc lrfile; do
+			rsize="${finals[n]:-}"
+			n=$((n + 1))
+			if [[ "$rsize" != "$lsize" ]]; then
+				printf 'pput: %s: size %s after transfer, expected %d\n' "$lrfile" "${rsize:-missing}" "$lsize" >&2
+				failed=$((failed + 1))
+				continue
+			fi
+			if [[ "$do_verify" == true ]] && ((lsize > 0)); then
+				if ! compare_pieces "$lsrc" "$lrfile" "$lsize" "$lstate"; then
+					printf 'pput: %s: %d pieces differ after transfer\n' "$lrfile" "$PPUT_BAD" >&2
+					failed=$((failed + 1))
+					continue
+				fi
+			fi
+			rm -rf "$lstate"
+		done <"$PPUT_MANIFEST"
+		((failed == 0)) || die "$failed files failed verification; run again to re-send their differing pieces"
+	fi
+
+	printf 'pput: %s:%s\n' "$PPUT_REMOTE" "$base"
+}
+
+# xargs re-enters this script per piece; these run before argument parsing.
+case "${1:-}" in
+--push-piece)
+	push_piece "$2" "$3"
+	exit $?
+	;;
+--hash-piece)
+	hash_piece "$2"
+	exit $?
+	;;
+esac
+
+main "$@"
