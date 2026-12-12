@@ -51,6 +51,9 @@ directories are not. Paths may not contain tabs or newlines.
 Options:
   -j, --streams N     concurrent streams (default 16)
   -p, --piece MIB     piece size in MiB (default 128)
+  -l, --limit RATE    cap the remote side's disk reads and writes, per remote
+                      command, at RATE bytes a second (200M, 1G); needs
+                      systemd on the remote with io delegated to the user
   -c, --check         verify the remote copy, transfer nothing
   -n, --no-verify     skip verification after transfer
   -h, --help          this message
@@ -111,6 +114,22 @@ ssh_run() {
 		-o ConnectTimeout=20 "$@"
 }
 
+# A remote command, run inside a user scope that caps its reads or writes on
+# the file's block device when --limit is given. A drive in a small enclosure
+# can overheat at full speed: a handheld's NVMe passed its warning threshold
+# within a minute of hashing at several GB/s. The cap is per remote command:
+# each piece's writer has its own, and one file's hashing shares one.
+throttled() {
+	local kind="$1" rfile="$2" cmd="$3"
+	if [[ -z "${PPUT_LIMIT:-}" ]]; then
+		printf '%s' "$cmd"
+		return
+	fi
+	# shellcheck disable=SC2016 # $(df ...) runs on the remote
+	printf 'systemd-run --user --scope --quiet -p "IO%sBandwidthMax=$(df --output=source -- %s | tail -1) %s" -- %s' \
+		"$kind" "$(shell_quote "$rfile")" "$PPUT_LIMIT" "$cmd"
+}
+
 # The manifest is one line per file being sent, tab-separated:
 # size, state directory, local path, remote path. Workers look their file up
 # by line number, so a piece travels through xargs as two small integers.
@@ -139,7 +158,7 @@ push_piece() {
 	for ((attempt = 1; attempt <= PIECE_ATTEMPTS; attempt++)); do
 		got=$(dd if="$src" bs=1M skip=$((idx * PPUT_PIECE_MIB)) count="$PPUT_PIECE_MIB" status=none |
 			ssh_run "$PPUT_REMOTE" \
-				"dd of=$(shell_quote "$rfile") bs=1M seek=$((idx * PPUT_PIECE_MIB)) conv=notrunc 2>&1 >/dev/null" 2>/dev/null |
+				"$(throttled Write "$rfile" "dd of=$(shell_quote "$rfile") bs=1M seek=$((idx * PPUT_PIECE_MIB)) conv=notrunc") 2>&1 >/dev/null" 2>/dev/null |
 			awk '$2 ~ /^bytes?$/ {print $1}') || true
 		if [[ "$got" == "$want" ]]; then
 			printf '%s' "$want" >"$marker"
@@ -242,7 +261,7 @@ compare_pieces() {
 	trap "rm -rf '$tmp'" RETURN
 
 	ssh_run "$PPUT_REMOTE" \
-		"bash -s $(shell_quote "$rfile") $pieces $PPUT_PIECE_MIB $PPUT_STREAMS" \
+		"$(throttled Read "$rfile" "bash -s $(shell_quote "$rfile") $pieces $PPUT_PIECE_MIB $PPUT_STREAMS")" \
 		>"$tmp/remote" 2>"$tmp/err" <<REMOTE &
 $HASH_SELECT
 $REMOTE_HASH_BODY
@@ -270,7 +289,7 @@ REMOTE
 }
 
 main() {
-	local streams=$DEFAULT_STREAMS piece=$DEFAULT_PIECE_MIB
+	local streams=$DEFAULT_STREAMS piece=$DEFAULT_PIECE_MIB limit=''
 	local check_only=false do_verify=true src='' target=''
 
 	while (($# > 0)); do
@@ -281,6 +300,10 @@ main() {
 			;;
 		-p | --piece)
 			piece="${2:-}"
+			shift 2
+			;;
+		-l | --limit)
+			limit="${2:-}"
 			shift 2
 			;;
 		-c | --check)
@@ -316,12 +339,17 @@ main() {
 		die "--piece must be a positive integer"
 	fi
 
+	if [[ -n "$limit" ]] && ! [[ "$limit" =~ ^[0-9]+[KMGT]?$ ]]; then
+		die "--limit must be a byte rate such as 200M"
+	fi
+
 	PPUT_REMOTE="${target%%:*}"
 	local rpath="${target#*:}"
 	[[ -n "$rpath" ]] || die "target must be [user@]host:path"
 	PPUT_STREAMS="$streams"
 	PPUT_PIECE_MIB="$piece"
-	export PPUT_REMOTE PPUT_STREAMS PPUT_PIECE_MIB
+	PPUT_LIMIT="$limit"
+	export PPUT_REMOTE PPUT_STREAMS PPUT_PIECE_MIB PPUT_LIMIT
 
 	src="${src%/}"
 	# Only a file goes inside an existing directory: a directory that did so
@@ -403,8 +431,11 @@ main() {
 			if ((size == 0)) || compare_pieces "${locals[i]}" "${remotes[i]}" "$size" "$state"; then
 				rm -rf "$state"
 				unchanged=$((unchanged + 1))
+				printf 'pput: [%d/%d] %s unchanged\n' "$((i + 1))" "$total" "${remotes[i]}" >&2
 				continue
 			fi
+			printf 'pput: [%d/%d] %s: %d of %d pieces differ\n' \
+				"$((i + 1))" "$total" "${remotes[i]}" "$PPUT_BAD" "$(pieces_of "$size")" >&2
 		fi
 		mkdir -p "$state"
 		printf '%d\t%s\t%s\t%s\n' "$size" "$state" "${locals[i]}" "${remotes[i]}" >>"$PPUT_MANIFEST"
@@ -448,6 +479,7 @@ main() {
 				fi
 			fi
 			rm -rf "$lstate"
+			printf 'pput: [%d/%d] %s verified\n' "$n" "${#sent[@]}" "$lrfile" >&2
 		done <"$PPUT_MANIFEST"
 		((failed == 0)) || die "$failed files failed verification; run again to re-send their differing pieces"
 	fi
