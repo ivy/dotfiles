@@ -6,6 +6,7 @@ lockfile_version = 3
 version = "1.14.0"
 backend = "aqua:bats-core/bats-core"
 specifiers = ["1.14.0"]
+unsupported_platforms = ["windows-x64"]
 
 [tools."aqua:bats-core/bats-core"."platforms.linux-arm64"]
 checksum = "sha256:bb537b70b15b732f6d8827dd6578e3d8ce166636ce1f18ea9a074184fcce9177"
@@ -433,7 +434,7 @@ specifiers = ["0.50.0"]
 
 [[tools."npm:renovate"]]
 version = "45.1.0"
-aube = { path = ".mise/locks/npm-renovate/45.1.0~aa673d8d", digest = "sha256:23a121f047c879ef5f094d363ca3db1818708e6010c6f5f8cd167d979309755c" }
+aube = { path = ".mise/locks/npm-renovate/45.1.0~aa673d8d", digest = "sha256:2d22add656af70f656343f7fa470392278dd62e2705c0ac91484f7215517cc2d" }
 backend = "npm:renovate"
 specifiers = ["45.1.0"]
 

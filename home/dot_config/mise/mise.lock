@@ -5783,45 +5783,45 @@ checksum = "sha256:e0fb56a1ed6209bfff082ad78344e2b5847fbe3122db55df355d5bbb4c2a8
 url = "https://releases.herdr.dev/core/0.1.23/herdr-core-macos-x86_64.tar.gz"
 
 [[tools."http:moshi-hook"]]
-version = "0.4.80"
+version = "0.4.81"
 backend = "http:moshi-hook"
 specifiers = ["latest"]
 
 [tools."http:moshi-hook"."platforms.linux-arm64"]
-checksum = "sha256:7885aab2a6a4a4d7e9511e009138460c0ea3f88405933201102313c4e425d90a"
-url = "https://cdn.getmoshi.app/hook/v0.4.80/moshi-hook_Linux_arm64.tar.gz"
+checksum = "sha256:abafb36328e64f5b25337d500b5f3589b0c4bc799bad1a89d8abf2c3cdb58fce"
+url = "https://cdn.getmoshi.app/hook/v0.4.81/moshi-hook_Linux_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-arm64-musl"]
-checksum = "sha256:7885aab2a6a4a4d7e9511e009138460c0ea3f88405933201102313c4e425d90a"
-url = "https://cdn.getmoshi.app/hook/v0.4.80/moshi-hook_Linux_arm64.tar.gz"
+checksum = "sha256:abafb36328e64f5b25337d500b5f3589b0c4bc799bad1a89d8abf2c3cdb58fce"
+url = "https://cdn.getmoshi.app/hook/v0.4.81/moshi-hook_Linux_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64"]
-checksum = "sha256:1aa00c26528c2906a6ce47bf4fe3459e666ec1af4043b095bbd2f3da74d17e85"
-url = "https://cdn.getmoshi.app/hook/v0.4.80/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:e4f98143180ecd0a1389fda31562854bf2246a1329aacffc00dc6bfa99fb7a49"
+url = "https://cdn.getmoshi.app/hook/v0.4.81/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-baseline"]
-checksum = "sha256:1aa00c26528c2906a6ce47bf4fe3459e666ec1af4043b095bbd2f3da74d17e85"
-url = "https://cdn.getmoshi.app/hook/v0.4.80/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:e4f98143180ecd0a1389fda31562854bf2246a1329aacffc00dc6bfa99fb7a49"
+url = "https://cdn.getmoshi.app/hook/v0.4.81/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-musl"]
-checksum = "sha256:1aa00c26528c2906a6ce47bf4fe3459e666ec1af4043b095bbd2f3da74d17e85"
-url = "https://cdn.getmoshi.app/hook/v0.4.80/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:e4f98143180ecd0a1389fda31562854bf2246a1329aacffc00dc6bfa99fb7a49"
+url = "https://cdn.getmoshi.app/hook/v0.4.81/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:1aa00c26528c2906a6ce47bf4fe3459e666ec1af4043b095bbd2f3da74d17e85"
-url = "https://cdn.getmoshi.app/hook/v0.4.80/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:e4f98143180ecd0a1389fda31562854bf2246a1329aacffc00dc6bfa99fb7a49"
+url = "https://cdn.getmoshi.app/hook/v0.4.81/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-arm64"]
-checksum = "sha256:6ada36e8e270d3f0a27c2bf89cafd2fd4d6c118733e1c8f99aadf342ad3d23e5"
-url = "https://cdn.getmoshi.app/hook/v0.4.80/moshi-hook_Darwin_arm64.tar.gz"
+checksum = "sha256:ef996e30adbd1e8213bc089eef8eaffc508ff1f47c086a6a052713cb115e0c8d"
+url = "https://cdn.getmoshi.app/hook/v0.4.81/moshi-hook_Darwin_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-x64"]
-checksum = "sha256:ad9c141dc26d5c7d24b6af3e7d636c37634f5ef90afbc09258234a80dcb68d5b"
-url = "https://cdn.getmoshi.app/hook/v0.4.80/moshi-hook_Darwin_x86_64.tar.gz"
+checksum = "sha256:34d9bfbcc22207b3bf7d6fc26c814a03aca7dc4ac4e1b481e369aedc726bd6d2"
+url = "https://cdn.getmoshi.app/hook/v0.4.81/moshi-hook_Darwin_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-x64-baseline"]
-checksum = "sha256:ad9c141dc26d5c7d24b6af3e7d636c37634f5ef90afbc09258234a80dcb68d5b"
-url = "https://cdn.getmoshi.app/hook/v0.4.80/moshi-hook_Darwin_x86_64.tar.gz"
+checksum = "sha256:34d9bfbcc22207b3bf7d6fc26c814a03aca7dc4ac4e1b481e369aedc726bd6d2"
+url = "https://cdn.getmoshi.app/hook/v0.4.81/moshi-hook_Darwin_x86_64.tar.gz"
 
 [[tools.node]]
 version = "26.13.1"
@@ -5898,7 +5898,7 @@ specifiers = ["2.8.3"]
 
 [[tools."npm:bktide"]]
 version = "1.0.1782920867"
-aube = { path = ".mise/locks/npm-bktide/1.0.1782920867", digest = "sha256:e3ff5ee0aa3352026d511458208f58d2caf2c0851c72bcc592ee217c7819b758" }
+aube = { path = ".mise/locks/npm-bktide/1.0.1782920867", digest = "sha256:c394d9423e3b97fd33db22320471a24f899783e0140a52b5e0fe850e6017b9b1" }
 backend = "npm:bktide"
 specifiers = ["1.0.1782920867"]
 
