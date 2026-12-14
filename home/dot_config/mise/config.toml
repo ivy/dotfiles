@@ -32,6 +32,8 @@ python = "3.15.2"
 pkl = "0.33.0"
 rust = "1.100.0"
 bun = "1.4.4"
+# java: the JDK Ghidra runs on (Ghidra 12.2 needs 25)
+java = "temurin-25.0.5.1+2.0.LTS"
 
 # Cargo (Rust tools built from source)
 "cargo:https://github.com/technicalpickles/envsense" = "tag:0.6.0"
@@ -57,6 +59,9 @@ bun = "1.4.4"
 # picks the right one unaided and verifies the release's artifact attestations,
 # which none of the upstream installers do.
 "github:DeusData/codebase-memory-mcp" = "0.12.1"
+# Ghidra: the release is one zip, not a binary, under ghidra_<version>_PUBLIC/.
+# bin_path puts support/ on PATH for analyzeHeadless; ghidraRun is in its parent.
+"github:NationalSecurityAgency/ghidra" = { version = "Ghidra_12.2_build", asset_pattern = "ghidra_*_PUBLIC_*.zip", bin_path = "ghidra_12.2_PUBLIC/support" }
 "github:ajeetdsouza/zoxide" = { version = "0.10.0", platforms.linux-arm64 = { asset_pattern = "zoxide-*-aarch64-unknown-linux-musl.tar.gz" } }
 # btop: upstream ships Linux binaries only; macOS gets it from Homebrew (packages.yaml)
 "github:aristocratos/btop" = { version = "1.4.8", os = ["linux"] }
