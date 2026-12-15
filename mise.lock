@@ -428,13 +428,13 @@ url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-win-x64.zip"
 
 [[tools."npm:markdownlint-cli"]]
 version = "0.50.0"
-aube = { path = ".mise/locks/npm-markdownlint-cli/0.50.0", digest = "sha256:3d89b74858fff5631f67939e26533a048935899214cef8d113db5369356a5ed1" }
+aube = { path = ".mise/locks/npm-markdownlint-cli/0.50.0", digest = "sha256:5b959b7a579e737df68d6694114fb7ff63ec6250dc6a762c82d805fc4fac3f71" }
 backend = "npm:markdownlint-cli"
 specifiers = ["0.50.0"]
 
 [[tools."npm:renovate"]]
 version = "45.1.0"
-aube = { path = ".mise/locks/npm-renovate/45.1.0~aa673d8d", digest = "sha256:78e929dfe6c35f9cb7047cb2bd259001c40a5db171e2b641c035df212325ba6d" }
+aube = { path = ".mise/locks/npm-renovate/45.1.0~aa673d8d", digest = "sha256:139a2c2d3b9020aaf8480d103b6864c87ee51da807de6114a898ec90ff113293" }
 backend = "npm:renovate"
 specifiers = ["45.1.0"]
 
