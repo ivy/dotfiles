@@ -7,3 +7,9 @@ ghExtensions:
   # dependency lockfile.
   - repo: github/gh-actions-lock
     version: v0.5.1
+
+  # Stacked pull requests (`gh stack`). Its agent skill is vendored from the
+  # same tag into dot_claude/skills/gh-stack, so a version bump here means
+  # re-copying skills/gh-stack from the new tag.
+  - repo: github/gh-stack
+    version: v0.3.0
