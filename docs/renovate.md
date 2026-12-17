@@ -91,7 +91,8 @@ These files purposely centralize versions so Renovate can update them automatica
 
 - `home/dot_config/dotfiles/cli-versions.toml`
   - Holds pinned CLI versions used by the installer and scripts.
-  - Currently: `cosign` (used for signature verification). Renovate updates via GitHub Releases.
+  - Currently: `cosign` (used for signature verification) and `mise`. Renovate updates both via GitHub Releases.
+  - The `mise` pin is also enforced on existing machines: before chezmoi reads its source state (`apply`, `diff`, `status`), `bin/ensure-mise-version` runs `mise self-update` to the pinned version when mise came from the official installer. A package-manager mise follows its repository instead and is upgraded only when older than `min_version`.
 
 - `.mise.toml` and `home/dot_config/mise/config.toml`
   - Define tool versions managed by [mise]. Pins explicit versions (no `latest`).

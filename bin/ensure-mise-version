@@ -1,16 +1,24 @@
 #!/bin/sh
-# ensure-mise-version — Upgrade mise when it is older than a config's min_version.
+# ensure-mise-version — Keep mise at the version this repository expects.
 #
 # Runs as chezmoi's read-source-state.pre hook: templates call tools through
 # mise shims, and an outdated mise refuses to run against a config whose
-# min_version it does not meet. Upgrades go through whatever installed mise.
+# min_version it does not meet.
+#
+# Two targets:
+#   - A standalone mise (the official installer's ~/.local/bin/mise, the one
+#     install.sh falls back to) follows the pin in cli-versions.toml, which
+#     Renovate keeps current.
+#   - A package-manager mise can only take the version its repository offers,
+#     so it is upgraded only when older than the config's min_version.
 #
 # Usage:
-#   ensure-mise-version home/dot_config/mise/config.toml
+#   ensure-mise-version <mise config.toml> [cli-versions.toml]
 
 set -eu
 
-CONFIG="${1:?usage: ensure-mise-version <mise config.toml>}"
+CONFIG="${1:?usage: ensure-mise-version <mise config.toml> [cli-versions.toml]}"
+PINS="${2:-$(cd "$(dirname "$0")/.." && pwd)/home/dot_config/dotfiles/cli-versions.toml}"
 
 die() {
 	printf 'error: %s\n' "$1" >&2
@@ -21,7 +29,8 @@ step() { printf '==> %s\n' "$1" >&2; }
 command -v mise >/dev/null 2>&1 || exit 0
 
 required=$(sed -n 's/^min_version *= *"\([^"]*\)".*/\1/p' "$CONFIG")
-[ -n "$required" ] || exit 0
+pinned=""
+[ -f "$PINS" ] && pinned=$(sed -n 's/^mise *= *"v\{0,1\}\([^"]*\)".*/\1/p' "$PINS")
 
 # `mise --version` skips the min_version check that every other command enforces.
 current() { command mise --version 2>/dev/null | awk '{ print $1; exit }'; }
@@ -38,12 +47,28 @@ version_ge() {
 	}'
 }
 
+mise_path=$(command -v mise)
+case "$mise_path" in
+"$HOME/.local/bin/mise" | "$HOME/.local/share/mise/bin/mise") standalone=true ;;
+*) standalone=false ;;
+esac
+
 have=$(current)
+
+if [ "$standalone" = true ] && [ -n "$pinned" ] && ! version_ge "$have" "$pinned"; then
+	step "mise $have is older than the pinned $pinned in $PINS; updating"
+	command mise self-update --yes --no-plugins "$pinned" >&2
+	have=$(current)
+	version_ge "$have" "$pinned" ||
+		die "mise is still $have after updating; $PINS pins $pinned"
+	step "mise updated to $have"
+fi
+
+[ -n "$required" ] || exit 0
 version_ge "$have" "$required" && exit 0
 
 step "mise $have is older than min_version $required in $CONFIG; upgrading"
 
-mise_path=$(command -v mise)
 if command -v brew >/dev/null 2>&1 && brew list --formula mise >/dev/null 2>&1; then
 	brew upgrade mise >&2
 elif command -v dnf >/dev/null 2>&1 && rpm -qf "$mise_path" >/dev/null 2>&1; then
