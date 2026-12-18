@@ -5857,45 +5857,45 @@ checksum = "sha256:e0fb56a1ed6209bfff082ad78344e2b5847fbe3122db55df355d5bbb4c2a8
 url = "https://releases.herdr.dev/core/0.1.23/herdr-core-macos-x86_64.tar.gz"
 
 [[tools."http:moshi-hook"]]
-version = "0.4.84"
+version = "0.4.86"
 backend = "http:moshi-hook"
 specifiers = ["latest"]
 
 [tools."http:moshi-hook"."platforms.linux-arm64"]
-checksum = "sha256:9c0d19e799d5888e4d5404a8a001b569186ebfb3edff8c5b407344a844859a02"
-url = "https://cdn.getmoshi.app/hook/v0.4.84/moshi-hook_Linux_arm64.tar.gz"
+checksum = "sha256:99b1e47cca249a101f735ba1b8fdaabb361a42a48082eda82e956e95c5f5ef31"
+url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-arm64-musl"]
-checksum = "sha256:9c0d19e799d5888e4d5404a8a001b569186ebfb3edff8c5b407344a844859a02"
-url = "https://cdn.getmoshi.app/hook/v0.4.84/moshi-hook_Linux_arm64.tar.gz"
+checksum = "sha256:99b1e47cca249a101f735ba1b8fdaabb361a42a48082eda82e956e95c5f5ef31"
+url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64"]
-checksum = "sha256:6c8713bfd2fb23ddda1a4849645db32651b194d72944ecab498e62ea83d60a10"
-url = "https://cdn.getmoshi.app/hook/v0.4.84/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:6f77ed775dd4a13be89b06e51e55e8e95a6db4e81e9b0f09fd1dde150e1ddcbd"
+url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-baseline"]
-checksum = "sha256:6c8713bfd2fb23ddda1a4849645db32651b194d72944ecab498e62ea83d60a10"
-url = "https://cdn.getmoshi.app/hook/v0.4.84/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:6f77ed775dd4a13be89b06e51e55e8e95a6db4e81e9b0f09fd1dde150e1ddcbd"
+url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-musl"]
-checksum = "sha256:6c8713bfd2fb23ddda1a4849645db32651b194d72944ecab498e62ea83d60a10"
-url = "https://cdn.getmoshi.app/hook/v0.4.84/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:6f77ed775dd4a13be89b06e51e55e8e95a6db4e81e9b0f09fd1dde150e1ddcbd"
+url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:6c8713bfd2fb23ddda1a4849645db32651b194d72944ecab498e62ea83d60a10"
-url = "https://cdn.getmoshi.app/hook/v0.4.84/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:6f77ed775dd4a13be89b06e51e55e8e95a6db4e81e9b0f09fd1dde150e1ddcbd"
+url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-arm64"]
-checksum = "sha256:ea081ba68b988e4383b1af1d5d5e3171046af5f89a4708ef2c2968cb6c7eda4f"
-url = "https://cdn.getmoshi.app/hook/v0.4.84/moshi-hook_Darwin_arm64.tar.gz"
+checksum = "sha256:623fe075a4ec333fdbaf1f2903d7189f9f30c9f88a8fa3375ee3934ea7dc34e9"
+url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Darwin_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-x64"]
-checksum = "sha256:db5a6b16c9c13a3bd9cc6fad58cbf7d09341cf5377a92ae73a644e7b23f2e0fc"
-url = "https://cdn.getmoshi.app/hook/v0.4.84/moshi-hook_Darwin_x86_64.tar.gz"
+checksum = "sha256:f97e555ffe9445e3a36c0da2d1d7fc1d4288499788abb98e2a2d0dea326455c1"
+url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Darwin_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-x64-baseline"]
-checksum = "sha256:db5a6b16c9c13a3bd9cc6fad58cbf7d09341cf5377a92ae73a644e7b23f2e0fc"
-url = "https://cdn.getmoshi.app/hook/v0.4.84/moshi-hook_Darwin_x86_64.tar.gz"
+checksum = "sha256:f97e555ffe9445e3a36c0da2d1d7fc1d4288499788abb98e2a2d0dea326455c1"
+url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Darwin_x86_64.tar.gz"
 
 [[tools.java]]
 version = "temurin-25.0.5.1+2.0.LTS"
@@ -6015,13 +6015,13 @@ specifiers = ["0.0.85"]
 
 [[tools."npm:@tobilu/qmd"]]
 version = "2.8.3"
-aube = { path = ".mise/locks/npm-tobilu-qmd/2.8.3", digest = "sha256:1087f3a3e059c6638712ee3b5a196369ff6d062e247ce76d660ad565a2a85b63" }
+aube = { path = ".mise/locks/npm-tobilu-qmd/2.8.3", digest = "sha256:e815688ce79ed87333e2b1750ee51571c3ed45d2ba63428b3f946cf3cfebb377" }
 backend = "npm:@tobilu/qmd"
 specifiers = ["2.8.3"]
 
 [[tools."npm:bktide"]]
 version = "1.0.1782920867"
-aube = { path = ".mise/locks/npm-bktide/1.0.1782920867", digest = "sha256:c394d9423e3b97fd33db22320471a24f899783e0140a52b5e0fe850e6017b9b1" }
+aube = { path = ".mise/locks/npm-bktide/1.0.1782920867", digest = "sha256:eecae726b8b92d6e0ce4e5af0505e8100ada8290cd57df3a3916fd45d7dca423" }
 backend = "npm:bktide"
 specifiers = ["1.0.1782920867"]
 
@@ -6110,6 +6110,10 @@ url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/720080157"
 version = "0.33.0"
 backend = "aqua:apple/pkl"
 specifiers = ["0.33.0"]
+unsupported_platforms = [
+    "macos-x64",
+    "macos-x64-baseline",
+]
 
 [tools.pkl."platforms.linux-arm64"]
 checksum = "sha256:edcea361402ecab0f3a93f86b1a896c41d00a9241f4962f70278254b08fbd26d"
