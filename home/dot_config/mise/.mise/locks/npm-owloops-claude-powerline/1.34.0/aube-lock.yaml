@@ -1,0 +1,24 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@owloops/claude-powerline':
+        specifier: 1.34.0
+        version: 1.34.0
+
+packages:
+
+  '@owloops/claude-powerline@1.34.0':
+    resolution: {integrity: sha512-8cR/+NyPOhEUQ0zLGOsL01XA42b7i7xvYjuGQKevX203vK6epBn5GgKfacHxfeg8NCbt0fAZhTs0t8R3yOLB9g==}
+    engines: {node: '>=18.0.0'}
+    hasBin: true
+
+snapshots:
+
+  '@owloops/claude-powerline@1.34.0': {}
