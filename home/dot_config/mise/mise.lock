@@ -5857,45 +5857,45 @@ checksum = "sha256:e0fb56a1ed6209bfff082ad78344e2b5847fbe3122db55df355d5bbb4c2a8
 url = "https://releases.herdr.dev/core/0.1.23/herdr-core-macos-x86_64.tar.gz"
 
 [[tools."http:moshi-hook"]]
-version = "0.4.86"
+version = "0.4.87"
 backend = "http:moshi-hook"
 specifiers = ["latest"]
 
 [tools."http:moshi-hook"."platforms.linux-arm64"]
-checksum = "sha256:99b1e47cca249a101f735ba1b8fdaabb361a42a48082eda82e956e95c5f5ef31"
-url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_arm64.tar.gz"
+checksum = "sha256:ad95acf3e54533840d4094a76b1949f654040faf15f2619afbd6b4026fba2b92"
+url = "https://cdn.getmoshi.app/hook/v0.4.87/moshi-hook_Linux_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-arm64-musl"]
-checksum = "sha256:99b1e47cca249a101f735ba1b8fdaabb361a42a48082eda82e956e95c5f5ef31"
-url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_arm64.tar.gz"
+checksum = "sha256:ad95acf3e54533840d4094a76b1949f654040faf15f2619afbd6b4026fba2b92"
+url = "https://cdn.getmoshi.app/hook/v0.4.87/moshi-hook_Linux_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64"]
-checksum = "sha256:6f77ed775dd4a13be89b06e51e55e8e95a6db4e81e9b0f09fd1dde150e1ddcbd"
-url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:be5d9c5410ad1cbdf619aca6243bde22befc253c6d3c9d803e60a2a20db67c1a"
+url = "https://cdn.getmoshi.app/hook/v0.4.87/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-baseline"]
-checksum = "sha256:6f77ed775dd4a13be89b06e51e55e8e95a6db4e81e9b0f09fd1dde150e1ddcbd"
-url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:be5d9c5410ad1cbdf619aca6243bde22befc253c6d3c9d803e60a2a20db67c1a"
+url = "https://cdn.getmoshi.app/hook/v0.4.87/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-musl"]
-checksum = "sha256:6f77ed775dd4a13be89b06e51e55e8e95a6db4e81e9b0f09fd1dde150e1ddcbd"
-url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:be5d9c5410ad1cbdf619aca6243bde22befc253c6d3c9d803e60a2a20db67c1a"
+url = "https://cdn.getmoshi.app/hook/v0.4.87/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:6f77ed775dd4a13be89b06e51e55e8e95a6db4e81e9b0f09fd1dde150e1ddcbd"
-url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Linux_x86_64.tar.gz"
+checksum = "sha256:be5d9c5410ad1cbdf619aca6243bde22befc253c6d3c9d803e60a2a20db67c1a"
+url = "https://cdn.getmoshi.app/hook/v0.4.87/moshi-hook_Linux_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-arm64"]
-checksum = "sha256:623fe075a4ec333fdbaf1f2903d7189f9f30c9f88a8fa3375ee3934ea7dc34e9"
-url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Darwin_arm64.tar.gz"
+checksum = "sha256:6603eb644624ea62e99f350a086bbe0a12b5e82d3bf9439a6c450953ffd00d15"
+url = "https://cdn.getmoshi.app/hook/v0.4.87/moshi-hook_Darwin_arm64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-x64"]
-checksum = "sha256:f97e555ffe9445e3a36c0da2d1d7fc1d4288499788abb98e2a2d0dea326455c1"
-url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Darwin_x86_64.tar.gz"
+checksum = "sha256:a4cb5d8cb5e046e1a25461e5d02cce6dfe31516410cd37a1691066b372d7f78d"
+url = "https://cdn.getmoshi.app/hook/v0.4.87/moshi-hook_Darwin_x86_64.tar.gz"
 
 [tools."http:moshi-hook"."platforms.macos-x64-baseline"]
-checksum = "sha256:f97e555ffe9445e3a36c0da2d1d7fc1d4288499788abb98e2a2d0dea326455c1"
-url = "https://cdn.getmoshi.app/hook/v0.4.86/moshi-hook_Darwin_x86_64.tar.gz"
+checksum = "sha256:a4cb5d8cb5e046e1a25461e5d02cce6dfe31516410cd37a1691066b372d7f78d"
+url = "https://cdn.getmoshi.app/hook/v0.4.87/moshi-hook_Darwin_x86_64.tar.gz"
 
 [[tools.java]]
 version = "temurin-25.0.5.1+2.0.LTS"
@@ -6039,7 +6039,7 @@ specifiers = ["4.0.1"]
 
 [[tools."npm:obsidian-headless"]]
 version = "0.0.14"
-aube = { path = ".mise/locks/npm-obsidian-headless/0.0.14", digest = "sha256:f50b226b1879d0963311be788609e7ce94ff9b2843460831faa8c47df6ee3f6a" }
+aube = { path = ".mise/locks/npm-obsidian-headless/0.0.14", digest = "sha256:bc08acd9b8ad8b0024c2f31d97ed60649157f260f02969ed7089b437e2f925e5" }
 backend = "npm:obsidian-headless"
 specifiers = ["0.0.14"]
 
