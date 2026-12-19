@@ -428,13 +428,13 @@ url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-win-x64.zip"
 
 [[tools."npm:markdownlint-cli"]]
 version = "0.50.0"
-aube = { path = ".mise/locks/npm-markdownlint-cli/0.50.0", digest = "sha256:6d6abbfb0d1e5fdb8a27648c2c4d765482b196604e91738b3bde2716f777e2d9" }
+aube = { path = ".mise/locks/npm-markdownlint-cli/0.50.0", digest = "sha256:0e850d0a1f385210e9e73934bb4f51750f0004a4577dd7ae793affd41e24a86a" }
 backend = "npm:markdownlint-cli"
 specifiers = ["0.50.0"]
 
 [[tools."npm:renovate"]]
 version = "45.1.0"
-aube = { path = ".mise/locks/npm-renovate/45.1.0~aa673d8d", digest = "sha256:f0f4b22e674ee072268fa4d58c916430bc387b8077d43af4eab8c38cfaba0a59" }
+aube = { path = ".mise/locks/npm-renovate/45.1.0~aa673d8d", digest = "sha256:6e9ce98e74f36fa9ad4734d9c98c96501414abffb91891939c41c8fcf7474eba" }
 backend = "npm:renovate"
 specifiers = ["45.1.0"]
 
@@ -445,6 +445,7 @@ trust_policy_excludes = '["@yarnpkg/libzip@3.2.2"]'
 version = "0.33.0"
 backend = "aqua:apple/pkl"
 specifiers = ["0.33.0"]
+unsupported_platforms = ["macos-x64"]
 
 [tools.pkl."platforms.linux-arm64"]
 checksum = "sha256:edcea361402ecab0f3a93f86b1a896c41d00a9241f4962f70278254b08fbd26d"
