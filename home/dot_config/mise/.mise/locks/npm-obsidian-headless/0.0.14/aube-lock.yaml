@@ -87,8 +87,8 @@ packages:
   napi-build-utils@2.0.0:
     resolution: {integrity: sha512-GEbrYkbfF7MoNaoh2iGG84Mnf/WZfB0GdGEsM8wz7Expx/LlWf5U8t9nvJKXSp3qr5IsEbK04cBGhol/KwOsWA==}
 
-  node-abi@3.105.0:
-    resolution: {integrity: sha512-dMGqRucshJsy0wZ/lKWI0vFl7mKreAZTK7O5LKXCZGX6stN0l2iYcAUtRxfhKJTuILCC4a/1kBsfRbvgH0fT4g==}
+  node-abi@3.106.0:
+    resolution: {integrity: sha512-+CZnaXAsONVtIsB75KZUvNNFnhyUsG8lpAO2Xq5zfLWFjEHNWSQNq6N+aBsqTX32gvCNCtCIrSZL9uNiU1rfJQ==}
     engines: {node: '>=10'}
 
   obsidian-headless@0.0.14:
@@ -215,7 +215,7 @@ snapshots:
 
   napi-build-utils@2.0.0: {}
 
-  node-abi@3.105.0:
+  node-abi@3.106.0:
     dependencies:
       semver: 7.8.6
 
@@ -236,7 +236,7 @@ snapshots:
       minimist: 1.2.8
       mkdirp-classic: 0.5.3
       napi-build-utils: 2.0.0
-      node-abi: 3.105.0
+      node-abi: 3.106.0
       pump: 3.0.4
       rc: 1.2.8
       simple-get: 4.0.1
