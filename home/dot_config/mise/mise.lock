@@ -6039,7 +6039,7 @@ specifiers = ["4.0.1"]
 
 [[tools."npm:obsidian-headless"]]
 version = "0.0.14"
-aube = { path = ".mise/locks/npm-obsidian-headless/0.0.14", digest = "sha256:bc08acd9b8ad8b0024c2f31d97ed60649157f260f02969ed7089b437e2f925e5" }
+aube = { path = ".mise/locks/npm-obsidian-headless/0.0.14", digest = "sha256:edb50417184a195681a1a196a08495c06280f51ffaf79e823dbd9cedc1eae0d2" }
 backend = "npm:obsidian-headless"
 specifiers = ["0.0.14"]
 
