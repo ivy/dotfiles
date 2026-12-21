@@ -10,4 +10,4 @@ tmuxPlugins:
   - name: tmux-powerline
     repo: erikw/tmux-powerline
     ref: main
-    commit: 67e21efaeb560443c741e240b74ce7f3995c765d
+    commit: 84c3d7421586636f2312f56bbc01b5a7d706de1a
