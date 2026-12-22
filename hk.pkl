@@ -1,5 +1,5 @@
-amends "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Builtins.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
 
 local linters = new Mapping<String, Step|Group> {
   // Essential
@@ -53,7 +53,7 @@ local linters = new Mapping<String, Step|Group> {
   }
 
   // GitHub Actions
-  ["jactionlint"] = Builtins.jactionlint
+  ["arbitre"] = Builtins.arbitre
   // --strict also fails on options a newer Renovate deprecates, so a Renovate
   // bump that changes the schema fails here before the hosted app trips on it.
   // --no-global: a file argument is otherwise checked as self-hosted global

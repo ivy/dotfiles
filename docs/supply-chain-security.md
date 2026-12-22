@@ -69,7 +69,7 @@ The `install.sh` bootstrap script installs cosign first, then uses it to verify 
 | Build attestation (`actions/attest-build-provenance`) | Done |
 | Locked Actions (`actions.lock`) | Done |
 | Minimal workflow permissions | Done |
-| Workflow linting ([jactionlint](https://github.com/jdx/jactionlint)) | Done |
+| Workflow linting ([arbitre](https://github.com/jdx/arbitre)) | Done |
 | No restored build cache in the publishing job | Done |
 | Cosign installed in image | Done (not yet used in CI) |
 
