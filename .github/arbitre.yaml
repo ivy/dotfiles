@@ -1,4 +1,4 @@
-# jactionlint configuration: https://jactionlint.jdx.dev/config
+# arbitre configuration: https://arbitre.jdx.dev/config
 ignores:
   - rule: dangerous-triggers
     file: .github/workflows/claude.yml

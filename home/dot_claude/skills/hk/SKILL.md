@@ -110,7 +110,7 @@ Read each detected stack's `.md` file from the `stacks/` directory (relative to 
 
 Check for additional context that affects configuration:
 - Does `.editorconfig` exist? (affects editorconfig-checker, shfmt)
-- Does `action.yml` exist at the root? (extend the jactionlint glob to lint it)
+- Does `action.yml` exist at the root? (extend the arbitre glob to lint it)
 - Are there `.tmpl` files? (affects shell stack exclusions)
 - Is this a chezmoi repo? (template exclusions needed)
 - Does the project use conventional commits? (check pre-computed context git log, or look for `commitlint`, `.commitlintrc`)
@@ -216,7 +216,7 @@ Write the plan including:
 6. **Commit strategy** — the exact sequence of commits:
    - Commit 1: config files (`hk.pkl`, `.mise.toml`, `.markdownlint.json`, `.stylua.toml`, etc.)
    - Commit 2: `hk fix --all` auto-formatted changes to tracked files
-   - Commit 3: manual fixes for hook-blocking issues (e.g., jactionlint workflow hardening)
+   - Commit 3: manual fixes for hook-blocking issues (e.g., arbitre workflow hardening)
 7. **Tests on commit** — where the project has test suites, ask with `AskUserQuestion` how much a commit should wait for, giving each suite's measured duration: nothing, the fast unit suites, or everything. Suites that take minutes (UI tests, end-to-end) are better left a manual task.
 8. **Noise** — how many findings each linter has today, or that it wasn't measured. A linter the project doesn't pin yet can't run in plan mode: its mise shim exits 1 with `No version is set for shim`, and with stderr discarded that reads as zero findings. Call a linter clean only when it ran, and otherwise expect a formatting commit.
 
@@ -229,7 +229,7 @@ Run these steps in order:
 1. **Install tools one at a time** with pinned versions:
    ```bash
    mise use hk@X.Y.Z
-   mise use aqua:jdx/jactionlint@X.Y.Z
+   mise use github:jdx/arbitre@X.Y.Z
    # etc. — one tool per command to avoid partial failures
    ```
    After each install, verify it landed in the project `.mise.toml` (not global config).
@@ -273,6 +273,6 @@ Run these steps in order:
 8. **Commit in sequence** (per the plan's commit strategy):
    - Commit 1: config files only
    - Commit 2: auto-formatted changes from `hk fix`
-   - Commit 3: manual fixes (e.g., jactionlint workflow hardening) if needed
+   - Commit 3: manual fixes (e.g., arbitre workflow hardening) if needed
 
 9. **Report results** — summarize what was installed, configured, and any remaining issues.
