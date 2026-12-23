@@ -174,6 +174,43 @@ run_reconciler() {
 	! grep -qF 'mcp remove' "$CLAUDE_CALLS_LOG"
 }
 
+@test "resolves a file: reference from an owner-only file" {
+	make_stubs
+	printf '%s' '{"claudeExtensions":{"marketplaces":[],"plugins":[],"mcpServers":[{"name":"svc","transport":"stdio","command":"svc","args":[],"env":{"TOKEN":"${file:~/svc-token}"}}]}}' >"$FAKE_DATA_JSON"
+	printf 'sekrit\n' >"$TEST_HOME_DIR/svc-token"
+	chmod 600 "$TEST_HOME_DIR/svc-token"
+
+	run_reconciler
+	[ "$status" -eq 0 ]
+
+	grep -qF 'mcp add svc --scope user --transport stdio --env TOKEN=sekrit -- svc' "$CLAUDE_CALLS_LOG"
+	[[ "$output" != *sekrit* ]]
+}
+
+@test "skips a server whose file: reference is readable by others" {
+	make_stubs
+	printf '%s' '{"claudeExtensions":{"marketplaces":[],"plugins":[],"mcpServers":[{"name":"svc","transport":"stdio","command":"svc","args":[],"env":{"TOKEN":"${file:~/svc-token}"}}]}}' >"$FAKE_DATA_JSON"
+	printf 'sekrit\n' >"$TEST_HOME_DIR/svc-token"
+	chmod 640 "$TEST_HOME_DIR/svc-token"
+
+	run_reconciler
+	[ "$status" -eq 0 ]
+
+	[[ "$output" == *"chmod 600"* ]]
+	! grep -qF 'mcp add svc' "$CLAUDE_CALLS_LOG"
+}
+
+@test "skips a server whose file: reference is missing" {
+	make_stubs
+	printf '%s' '{"claudeExtensions":{"marketplaces":[],"plugins":[],"mcpServers":[{"name":"svc","transport":"stdio","command":"svc","args":[],"env":{"TOKEN":"${file:~/svc-token}"}}]}}' >"$FAKE_DATA_JSON"
+
+	run_reconciler
+	[ "$status" -eq 0 ]
+
+	[[ "$output" == *"does not exist"* ]]
+	! grep -qF 'mcp add svc' "$CLAUDE_CALLS_LOG"
+}
+
 @test "--check reports an MCP config change but mutates nothing" {
 	make_stubs
 	printf '%s' '{"claudeExtensions":{"marketplaces":[],"plugins":[],"mcpServers":[{"name":"qmd","transport":"http","url":"http://localhost:8181/mcp"}]}}' >"$FAKE_DATA_JSON"

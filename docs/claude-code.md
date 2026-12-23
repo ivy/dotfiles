@@ -112,7 +112,7 @@ Never put a bearer token or API key in plaintext — use a 1Password reference
 (`gh auth`); the reconciler exports `GITHUB_TOKEN` from `gh auth token` when `gh`
 is present.
 
-### Secrets: 1Password references
+### Secrets: 1Password and file references
 
 Any `env` or `headers` value may embed one or more
 `${op://<vault>/<item>/<field>}` references. `bin/sync-claude-extensions` resolves
@@ -134,6 +134,7 @@ Authorization = "Bearer ${op://Private/Internal Wiki/credential}"
 | Scope | `env` and `headers` values only — not `url`, `command`, or `args` |
 | Timing | Resolved on `chezmoi apply`, immediately before `claude mcp add` |
 | Requires | `op` on `PATH` and an authenticated 1Password session |
+| `${file:<path>}` | For machines without 1Password: reads a file only its owner can read (a leading `~/` is the home directory). A file readable by group or others is refused |
 | `--check` | References are left unresolved — a dry run never resolves or prints a secret |
 | Logging | `--env` / `--header` values are masked as `<redacted>` in reconciler output |
 | On failure | Missing `op`, unreadable reference, or empty value → warning, that one server is skipped, the run continues |

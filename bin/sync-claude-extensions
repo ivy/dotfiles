@@ -196,11 +196,30 @@ reconcile_mcp() {
 	prune_extra 'mcp' "${existing}" "${declared_names}"
 }
 
-# Expand ${op://vault/item/field} references in a declared value by reading them
-# from 1Password at sync time. Keeps API keys in the vault rather than in chezmoi
-# data, while still handing `claude mcp add` a literal value — the alternative,
-# leaving a ${VAR} for Claude Code to expand at runtime, would put the secret in
-# the environment of every subprocess an agent spawns.
+# Read a secret from a file only its owner can read. A leading ~/ is the home
+# directory.
+read_secret_file() {
+	local path="$1" mode
+	# shellcheck disable=SC2088 # a literal tilde, expanded here
+	[[ "${path}" == '~/'* ]] && path="${HOME}/${path#'~/'}"
+	if [[ ! -f "${path}" ]]; then
+		warn "  warning: secret file ${path} does not exist"
+		return 1
+	fi
+	mode="$(stat -c '%a' "${path}" 2>/dev/null || stat -f '%Lp' "${path}")"
+	if ((8#${mode} & 8#077)); then
+		warn "  warning: secret file ${path} is mode ${mode}; chmod 600 it"
+		return 1
+	fi
+	printf '%s' "$(<"${path}")"
+}
+
+# Expand ${op://vault/item/field} and ${file:path} references in a declared value
+# at sync time: op:// reads 1Password, file: reads a file only its owner can
+# read, for machines without 1Password. Keeps secrets out of chezmoi data, while
+# still handing `claude mcp add` a literal value — the alternative, leaving a
+# ${VAR} for Claude Code to expand at runtime, would put the secret in the
+# environment of every subprocess an agent spawns.
 resolve_secrets() {
 	local value="$1" ref token secret guard=0
 	# --check echoes the full command it would run; leave references unresolved so
@@ -209,14 +228,19 @@ resolve_secrets() {
 		printf '%s' "${value}"
 		return 0
 	fi
-	while [[ "${value}" =~ \$\{(op://[^}]+)\} ]]; do
+	while [[ "${value}" =~ \$\{((op://|file:)[^}]+)\} ]]; do
 		ref="${BASH_REMATCH[1]}"
 		token="\${${ref}}"
-		if ! require_command op; then
+		if [[ "${ref}" == file:* ]]; then
+			secret="$(read_secret_file "${ref#file:}")" || return 1
+			if [[ -z "${secret}" ]]; then
+				warn "  warning: secret file ${ref#file:} is empty"
+				return 1
+			fi
+		elif ! require_command op; then
 			warn "  warning: op not in PATH — cannot resolve ${ref}"
 			return 1
-		fi
-		if ! secret="$(op read "${ref}" 2>/dev/null)" || [[ -z "${secret}" ]]; then
+		elif ! secret="$(op read "${ref}" 2>/dev/null)" || [[ -z "${secret}" ]]; then
 			warn "  warning: could not read ${ref} from 1Password"
 			return 1
 		fi
