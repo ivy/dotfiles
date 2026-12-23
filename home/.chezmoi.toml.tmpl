@@ -74,6 +74,11 @@ vault_path = {{ $obsidianVaultPath | replace "~" .chezmoi.homeDir | quote }}
 # Machine-local Claude Code extensions, carried over from the existing config.
 {{ dict "data" (dict "claudeExtensionsExtra" .claudeExtensionsExtra) | toToml }}
 {{ end }}
+
+{{ if hasKey . "thresh" }}
+# 1Password reference for ~/.config/thresh/token, carried over from the existing config.
+{{ dict "data" (dict "thresh" .thresh) | toToml }}
+{{ end }}
 [onepassword]
 cache = true
 

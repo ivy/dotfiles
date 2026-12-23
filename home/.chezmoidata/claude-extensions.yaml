@@ -85,3 +85,15 @@ claudeExtensions:
     - name: playwright
       transport: stdio
       command: playwright-mcp
+
+    # thresh CI: builds, jobs, logs and artifacts, so agents can troubleshoot
+    # failures. The binary is github:steading-ai/thresh in the mise config. The
+    # token is a read-scope native API token in a file only its owner can read;
+    # see home/.chezmoiignore for where it comes from on each machine.
+    - name: thresh
+      transport: stdio
+      command: thresh
+      args: [mcp, serve, --stdio]
+      env:
+        THRESH_ENDPOINT: https://thresh.stead.ing
+        THRESH_TOKEN: ${file:~/.config/thresh/token}

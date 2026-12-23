@@ -32,3 +32,9 @@ Library/LaunchAgents/app.getmoshi.moshi-hook.plist
 .config/horizon
 .config/horizon/**
 {{ end }}
+
+# thresh's read token comes from 1Password where machine-local data.thresh.tokenRef
+# names it. Elsewhere the file is written by hand and chezmoi leaves it alone.
+{{ if not (dig "thresh" "tokenRef" "" .) }}
+.config/thresh/token
+{{ end }}
