@@ -106,7 +106,7 @@ java = "temurin-25.0.5.1+2.0.LTS"
 # thresh: CLI and MCP server for the thresh CI control plane. The release also
 # ships threshctl, which a second key for this repo cannot express; it is not
 # installed here.
-"github:steading-ai/thresh" = "0.1.4"
+"github:steading-ai/thresh" = "0.1.5"
 "github:yt-dlp/yt-dlp" = { version = "2026.10.26", rename_exe = "yt-dlp" }
 # glab: GitLab CLI. Ships releases on gitlab.com, not GitHub — the gitlab: backend
 # (not aqua:) is the appropriate fetcher here, unrelated to ADR-005's aqua concerns.
