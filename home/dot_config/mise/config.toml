@@ -103,6 +103,10 @@ java = "temurin-25.0.5.1+2.0.LTS"
 # horizon: exploration and strategic direction, served on the tailnet. The
 # horizon@horizon Claude Code plugin runs this binary as its MCP server.
 "github:steading-ai/horizon" = "0.2.0"
+# thresh: CLI and MCP server for the thresh CI control plane. The release also
+# ships threshctl, which a second key for this repo cannot express; it is not
+# installed here.
+"github:steading-ai/thresh" = "0.1.1"
 "github:yt-dlp/yt-dlp" = { version = "2026.10.26", rename_exe = "yt-dlp" }
 # glab: GitLab CLI. Ships releases on gitlab.com, not GitHub — the gitlab: backend
 # (not aqua:) is the appropriate fetcher here, unrelated to ADR-005's aqua concerns.

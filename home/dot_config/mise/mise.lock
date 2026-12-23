@@ -5700,6 +5700,69 @@ url = "https://github.com/steading-ai/skift/releases/download/v0.4.0-rc.2/skift_
 url_api = "https://api.github.com/repos/steading-ai/skift/releases/assets/793249704"
 provenance = "github-attestations"
 
+[[tools."github:steading-ai/thresh"]]
+version = "0.1.1"
+backend = "github:steading-ai/thresh"
+specifiers = ["0.1.1"]
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
+
+[tools."github:steading-ai/thresh"."platforms.linux-arm64"]
+checksum = "sha256:c3c2da6c95d79c2d0b93f22fac273a47f7cae81427ec7cec55058e9367e071e6"
+url = "https://github.com/steading-ai/thresh/releases/download/v0.1.1/thresh-v0.1.1-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/thresh/releases/assets/926628747"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/thresh"."platforms.linux-arm64-musl"]
+checksum = "sha256:c3c2da6c95d79c2d0b93f22fac273a47f7cae81427ec7cec55058e9367e071e6"
+url = "https://github.com/steading-ai/thresh/releases/download/v0.1.1/thresh-v0.1.1-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/thresh/releases/assets/926628747"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/thresh"."platforms.linux-x64"]
+checksum = "sha256:9d03670384e23ca16b582895737a94972221b4e24c2ecccc4944686924eaf931"
+url = "https://github.com/steading-ai/thresh/releases/download/v0.1.1/thresh-v0.1.1-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/thresh/releases/assets/926628739"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/thresh"."platforms.linux-x64-baseline"]
+checksum = "sha256:9d03670384e23ca16b582895737a94972221b4e24c2ecccc4944686924eaf931"
+url = "https://github.com/steading-ai/thresh/releases/download/v0.1.1/thresh-v0.1.1-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/thresh/releases/assets/926628739"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/thresh"."platforms.linux-x64-musl"]
+checksum = "sha256:9d03670384e23ca16b582895737a94972221b4e24c2ecccc4944686924eaf931"
+url = "https://github.com/steading-ai/thresh/releases/download/v0.1.1/thresh-v0.1.1-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/thresh/releases/assets/926628739"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/thresh"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:9d03670384e23ca16b582895737a94972221b4e24c2ecccc4944686924eaf931"
+url = "https://github.com/steading-ai/thresh/releases/download/v0.1.1/thresh-v0.1.1-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/thresh/releases/assets/926628739"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/thresh"."platforms.macos-arm64"]
+checksum = "sha256:92c8b092648d886f4afdae261ca89467dcd5c2af524b2498432468c222de679c"
+url = "https://github.com/steading-ai/thresh/releases/download/v0.1.1/thresh-v0.1.1-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/thresh/releases/assets/926628749"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/thresh"."platforms.macos-x64"]
+checksum = "sha256:48bcb1de9c07d32744b542b4f05890009c7d6e175156f4f7ece9b7be3c57f80a"
+url = "https://github.com/steading-ai/thresh/releases/download/v0.1.1/thresh-v0.1.1-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/thresh/releases/assets/926628746"
+provenance = "github-attestations"
+
+[tools."github:steading-ai/thresh"."platforms.macos-x64-baseline"]
+checksum = "sha256:48bcb1de9c07d32744b542b4f05890009c7d6e175156f4f7ece9b7be3c57f80a"
+url = "https://github.com/steading-ai/thresh/releases/download/v0.1.1/thresh-v0.1.1-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/steading-ai/thresh/releases/assets/926628746"
+provenance = "github-attestations"
+
 [[tools."github:technicalpickles/cq"]]
 version = "0.11.2"
 backend = "github:technicalpickles/cq"
