@@ -26,6 +26,11 @@ export NPM_CONFIG_IGNORE_SCRIPTS=1
 export NPM_CONFIG_AUDIT=false
 export NPM_CONFIG_FUND=false
 
+# thresh CLI: the prod API, with the token named by path so its value stays out
+# of the environment. home/.chezmoiignore says where the file comes from.
+export THRESH_ENDPOINT="https://thresh.stead.ing"
+export THRESH_TOKEN_FILE="$HOME/.config/thresh/token"
+
 {{- if and (eq .chezmoi.os "darwin") (glob (joinPath .chezmoi.homeDir "Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock")) }}
 
 # 1Password SSH agent

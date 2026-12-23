@@ -88,12 +88,13 @@ claudeExtensions:
 
     # thresh CI: builds, jobs, logs and artifacts, so agents can troubleshoot
     # failures. The binary is github:steading-ai/thresh in the mise config. The
-    # token is a read-scope native API token in a file only its owner can read;
-    # see home/.chezmoiignore for where it comes from on each machine.
+    # server reads its native API token from a file only its owner can read, so
+    # the token never enters its environment; see home/.chezmoiignore for where
+    # the file comes from on each machine. Claude Code expands ${HOME} at launch.
     - name: thresh
       transport: stdio
       command: thresh
       args: [mcp, serve, --stdio]
       env:
         THRESH_ENDPOINT: https://thresh.stead.ing
-        THRESH_TOKEN: ${file:~/.config/thresh/token}
+        THRESH_TOKEN_FILE: ${HOME}/.config/thresh/token
