@@ -72,6 +72,21 @@ EOF
 	[[ "$output" == *"exit 0"* ]]
 }
 
+@test "trusts only casks named by tap" {
+	local script_file="home/run_onchange_before_00-install-packages-darwin.sh.tmpl"
+
+	cat >"$TEST_TMPDIR/tap-config.toml" <<EOF
+[data]
+    chezmoi = { os = "darwin", homeDir = "$TEST_HOME_DIR", sourceDir = "$TEST_SOURCE_DIR" }
+    packages = { darwin = { brews = [], casks = ["owner/tap/app", "vlc"] } }
+EOF
+
+	run chezmoi execute-template --config "$TEST_TMPDIR/tap-config.toml" --file "$script_file"
+	[ "$status" -eq 0 ]
+	grep -qxF 'cask "owner/tap/app", trusted: true' <<<"$output"
+	grep -qxF 'cask "vlc"' <<<"$output"
+}
+
 @test "does not render on non-darwin systems" {
 	# Test our ACTUAL script on non-darwin systems
 	local script_file="home/run_onchange_before_00-install-packages-darwin.sh.tmpl"

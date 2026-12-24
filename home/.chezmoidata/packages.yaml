@@ -80,6 +80,7 @@ packages:
       - amethyst
 
       # Media
+      - cassettelab/cassette/cassette
       - vlc
 
       # Security

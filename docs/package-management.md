@@ -125,6 +125,8 @@ packages:
       - 1532419400  # Mac App Store apps (MeetingBar)
 ```
 
+Name a cask from a third-party tap in full, as `owner/tap/cask`. The install script marks it `trusted: true`, so Homebrew taps the repository and trusts that one cask rather than the whole tap.
+
 **Note**: These don't have Renovate automation yet. Consider adding version comments for manual tracking.
 
 ### 4. External Dependencies (Shell Plugins)
