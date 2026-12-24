@@ -145,11 +145,16 @@
 {{- /*
    The hooks `git lfs install` writes into a hooks directory, as configured
    hooks so that every repository gets them without a shared core.hooksPath.
+
+   Called by the system package's path: Homebrew runs git with only system
+   directories on PATH, and the mise shim fails outside repositories that pin
+   git-lfs.
 */}}
+{{- $lfs := findExecutable "git-lfs" (list "/opt/homebrew/bin" "/usr/local/bin" "/usr/bin") | default "git-lfs" }}
 {{ range list "pre-push" "post-checkout" "post-commit" "post-merge" }}
 [hook "lfs-{{ . }}"]
 	event = {{ . }}
-	command = git lfs {{ . }}
+	command = {{ $lfs }} {{ . }}
 {{- end }}
 {{ end -}}
 {{/*

@@ -39,7 +39,7 @@ render_git_config() {
 	[ "$status" -eq 0 ]
 	local event
 	for event in pre-push post-checkout post-commit post-merge; do
-		[[ "$output" == *"[hook \"lfs-$event\"]"*"command = git lfs $event"* ]]
+		[[ "$output" == *"[hook \"lfs-$event\"]"*"git-lfs $event"* ]]
 	done
 }
 
@@ -65,6 +65,18 @@ init_repo() {
 	git init "$repo"
 	git -C "$repo" config user.email "test@test.com"
 	git -C "$repo" config user.name "Test"
+}
+
+@test "checkout hooks run with only system directories on PATH" {
+	use_rendered_git_config
+	render_git_config | grep -q 'command = /.*git-lfs post-checkout' || skip "no system git-lfs"
+
+	git init "$TEST_TMPDIR/origin"
+	git -C "$TEST_TMPDIR/origin" -c user.email=test@test.com -c user.name=Test \
+		-c commit.gpgsign=false commit --allow-empty -m init
+	run env PATH=/usr/bin:/bin:/usr/sbin:/sbin \
+		git clone "$TEST_TMPDIR/origin" "$TEST_TMPDIR/clone"
+	[ "$status" -eq 0 ]
 }
 
 @test "committing a private key is blocked" {
