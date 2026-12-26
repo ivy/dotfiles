@@ -16,7 +16,7 @@ export TMUX_POWERLINE_DIR_USER_THEMES="${XDG_CONFIG_HOME:-$HOME/.config}/tmux-po
 export TMUX_POWERLINE_DIR_USER_SEGMENTS="${XDG_CONFIG_HOME:-$HOME/.config}/tmux-powerline/segments"
 
 # GitHub notifications (hide when zero, summarized count with icon)
-TMUX_POWERLINE_SEG_GITHUB_NOTIFICATIONS_TOKEN="$(gh auth token 2>/dev/null)"
+TMUX_POWERLINE_SEG_GITHUB_NOTIFICATIONS_TOKEN="$(gh auth token 2>/dev/null || true)"
 export TMUX_POWERLINE_SEG_GITHUB_NOTIFICATIONS_TOKEN
 export TMUX_POWERLINE_SEG_GITHUB_NOTIFICATIONS_SUMMARIZE="yes"
 export TMUX_POWERLINE_SEG_GITHUB_NOTIFICATIONS_SYMBOL_MODE="yes"
