@@ -5,7 +5,8 @@
 # Detection order:
 #   1. BG env var (override / remote propagation)
 #   2. macOS `defaults read` (local desktop)
-#   3. Fallback: "light"
+#   3. The desktop's color-scheme setting (Linux)
+#   4. Fallback: "light"
 
 # BG lives in the session environment, and tmux.conf calls this before the
 # first session exists; querying it then logs "no current session".
@@ -30,6 +31,11 @@ Darwin)
 	fi
 	;;
 *)
-	echo "light"
+	# Read from the settings database, so it needs no session bus and starts
+	# no portal on a headless host.
+	case "$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null)" in
+	*prefer-dark*) echo "dark" ;;
+	*) echo "light" ;;
+	esac
 	;;
 esac
