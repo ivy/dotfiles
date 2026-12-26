@@ -70,14 +70,20 @@ ngrok = {{ $credNgrok | quote }}
 # Per-machine value — stored only in the local chezmoi config, never committed.
 vault_path = {{ $obsidianVaultPath | replace "~" .chezmoi.homeDir | quote }}
 
-{{ if hasKey . "claudeExtensionsExtra" }}
-# Machine-local Claude Code extensions, carried over from the existing config.
-{{ dict "data" (dict "claudeExtensionsExtra" .claudeExtensionsExtra) | toToml }}
-{{ end }}
-
-{{ if hasKey . "thresh" }}
-# 1Password reference for ~/.config/thresh/token, carried over from the existing config.
-{{ dict "data" (dict "thresh" .thresh) | toToml }}
+{{- /*
+  Machine-local data, carried over from the existing config when it is there:
+    claudeExtensionsExtra      Claude Code extensions
+    thresh.tokenRef            1Password reference for ~/.config/thresh/token
+    ssh.authorized_keys_extra  keys that may log in to this machine only
+  Rendered as one table, because TOML allows a single [data] header.
+*/}}
+{{- $local := dict }}
+{{- range $key := list "claudeExtensionsExtra" "thresh" "ssh" }}
+{{-   if hasKey $ $key }}{{ $_ := set $local $key (index $ $key) }}{{ end }}
+{{- end }}
+{{ if $local }}
+# Machine-local data, carried over from the existing config.
+{{ dict "data" $local | toToml }}
 {{ end }}
 [onepassword]
 cache = true

@@ -86,3 +86,19 @@ render() {
 	[ "$status" -eq 0 ]
 	[ "$(yq -p toml -o json '.' <<<"$output" | jq -r '.data.moshi.enabled')" = "true" ]
 }
+
+@test "regenerating keeps several kinds of machine-local data" {
+	printf '\n[data.ssh]\nauthorized_keys_extra = ["ssh-ed25519 AAAAtest local"]\n\n[data.thresh]\ntokenRef = "op://a/b/c"\n' >>"$CONFIG_FILE"
+	run render
+	[ "$status" -eq 0 ]
+
+	local parsed
+	parsed="$(yq -p toml -o json '.' <<<"$output")"
+	[ "$(jq -r '.data.ssh.authorized_keys_extra[0]' <<<"$parsed")" = "ssh-ed25519 AAAAtest local" ]
+
+	# chezmoi itself has to accept the result; its hooks aren't under test
+	sed '/^\[hooks/,$d' <<<"$output" >"${BATS_TEST_TMPDIR}/regenerated.toml"
+	run chezmoi execute-template --config "${BATS_TEST_TMPDIR}/regenerated.toml" '{{ index .ssh.authorized_keys_extra 0 }}'
+	[ "$status" -eq 0 ]
+	[ "$output" = "ssh-ed25519 AAAAtest local" ]
+}
