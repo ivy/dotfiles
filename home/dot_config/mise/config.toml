@@ -27,10 +27,10 @@ env = { MBX_CARGO_SHIM_MODE = "1" }
 
 [tools]
 # Runtimes (install first - required by pipx/npm/cargo backends)
-node = "26.13.1"
-python = "3.15.2"
-pkl = "0.33.0"
-rust = "1.100.0"
+node = "26.15.1"
+python = "3.15.3"
+pkl = "0.33.2"
+rust = "1.101.0"
 bun = "1.4.4"
 # java: the JDK Ghidra runs on (Ghidra 12.2 needs 25)
 java = "temurin-25.0.5.1+2.0.LTS"
@@ -44,11 +44,11 @@ java = "temurin-25.0.5.1+2.0.LTS"
 "cargo:eza" = "0.23.5"
 
 # aqua: until github: backend works (github.com/bootandy/dust/issues/560)
-"aqua:bootandy/dust" = "1.2.7"
+"aqua:bootandy/dust" = "1.2.8"
 
 # conda: poppler publishes source tarballs only. Provides pdftoppm, which
 # Claude Code's Read tool needs to render PDF page ranges.
-"conda:poppler" = "26.09.0"
+"conda:poppler" = "26.12.0"
 
 # CLI tools (GitHub Releases - see ADR-005)
 # Avoid aqua: backend — registry lag and attestation mismatches break installs.
@@ -58,48 +58,48 @@ java = "temurin-25.0.5.1+2.0.LTS"
 # Releases ship a `-ui-` variant alongside the plain archive; the github: backend
 # picks the right one unaided and verifies the release's artifact attestations,
 # which none of the upstream installers do.
-"github:DeusData/codebase-memory-mcp" = "0.12.1"
+"github:DeusData/codebase-memory-mcp" = "0.13.0"
 # Ghidra: the release is one zip, not a binary, under ghidra_<version>_PUBLIC/.
 # bin_path puts support/ on PATH for analyzeHeadless; ghidraRun is in its parent.
 "github:NationalSecurityAgency/ghidra" = { version = "Ghidra_12.2_build", asset_pattern = "ghidra_*_PUBLIC_*.zip", bin_path = "ghidra_12.2_PUBLIC/support" }
-"github:ajeetdsouza/zoxide" = { version = "0.10.0", platforms.linux-arm64 = { asset_pattern = "zoxide-*-aarch64-unknown-linux-musl.tar.gz" } }
+"github:ajeetdsouza/zoxide" = { version = "0.11.0", platforms.linux-arm64 = { asset_pattern = "zoxide-*-aarch64-unknown-linux-musl.tar.gz" } }
 # btop: upstream ships Linux binaries only; macOS gets it from Homebrew (packages.yaml)
 "github:aristocratos/btop" = { version = "1.4.8", os = ["linux"] }
-"github:atuinsh/atuin" = "18.24.8"
+"github:atuinsh/atuin" = "18.29.0"
 # plannotator: binary the plannotator Claude Code plugin's hooks invoke on PATH
-"github:backnotprop/plannotator" = "0.28.66"
+"github:backnotprop/plannotator" = "0.29.52"
 "github:boyter/scc" = "4.1.0"
-"github:buildkite/cli" = "3.68.0"
-"github:carapace-sh/carapace-bin" = "1.8.2"
-"github:charmbracelet/glow" = "3.0.0"
-"github:cli/cli" = "2.104.0"
+"github:buildkite/cli" = "3.78.0"
+"github:carapace-sh/carapace-bin" = "1.8.6"
+"github:charmbracelet/glow" = "3.1.0"
+"github:cli/cli" = "2.108.0"
 # 7-Zip proper (7zz): extracts RAR, which the p7zip in Fedora's repos cannot
 "github:ip7z/7zip" = "26.06"
 "github:technicalpickles/cq" = "0.11.2"
-"github:dandavison/delta" = "0.20.1"
-"github:dlvhdr/gh-dash" = "4.26.3"
+"github:dandavison/delta" = "0.25.0"
+"github:dlvhdr/gh-dash" = "4.28.0"
 "github:gitleaks/gitleaks" = "8.30.1"
 # herdr: persistent runtime for agent terminal sessions. The mise registry still
 # points at the pre-transfer owner (ogulcancelik/herdr) — pin the canonical repo.
 "github:herdrdev/herdr" = "0.9.5"
-"github:jesseduffield/lazygit" = "0.66.3"
+"github:jesseduffield/lazygit" = "0.68.0"
 "github:jqlang/jq" = "jq-1.8.2"
-"github:jdx/hk" = "2.16.0"
-"github:jdx/mr-boxington" = "2.0.0"
-"github:junegunn/fzf" = "0.75.0"
-"github:librespeed/speedtest-cli" = "1.0.14"
-"github:lima-vm/lima" = "2.3.0"
-"github:mikefarah/yq" = "4.54.3"
+"github:jdx/hk" = "2.18.0"
+"github:jdx/mr-boxington" = "2.5.1"
+"github:junegunn/fzf" = "0.76.0"
+"github:librespeed/speedtest-cli" = "1.0.15"
+"github:lima-vm/lima" = "2.3.1"
+"github:mikefarah/yq" = "4.55.1"
 "github:muesli/duf" = "0.9.1"
-"github:neovim/neovim" = "0.12.6"
-"github:sharkdp/bat" = "0.26.1"
+"github:neovim/neovim" = "0.13.0"
+"github:sharkdp/bat" = "0.27.0"
 "github:sharkdp/fd" = "10.5.2"
 "github:smtg-ai/claude-squad" = "1.0.20"
-"github:sst/opencode" = "2.3.0"
-"github:starship/starship" = "1.27.0"
+"github:sst/opencode" = "2.6.7"
+"github:starship/starship" = "1.28.1"
 # skift: agent-first project management on a DAG. The skift@skift Claude Code
 # plugin (claude-extensions.yaml) runs this binary as its MCP server.
-"github:steading-ai/skift" = "0.4.0-rc.2"
+"github:steading-ai/skift" = "0.5.4"
 # horizon: exploration and strategic direction, served on the tailnet. The
 # horizon@horizon Claude Code plugin runs this binary as its MCP server.
 "github:steading-ai/horizon" = "0.2.0"
@@ -107,10 +107,10 @@ java = "temurin-25.0.5.1+2.0.LTS"
 # ships threshctl, which a second key for this repo cannot express; it is not
 # installed here.
 "github:steading-ai/thresh" = "0.1.5"
-"github:yt-dlp/yt-dlp" = { version = "2026.10.26", rename_exe = "yt-dlp" }
+"github:yt-dlp/yt-dlp" = { version = "2026.12.12", rename_exe = "yt-dlp" }
 # glab: GitLab CLI. Ships releases on gitlab.com, not GitHub — the gitlab: backend
 # (not aqua:) is the appropriate fetcher here, unrelated to ADR-005's aqua concerns.
-"gitlab:gitlab-org/cli" = "1.131.0"
+"gitlab:gitlab-org/cli" = "1.141.0"
 # herdr-core (hc): terminal runtime behind the Herdr app (packages.yaml cask).
 # Releases ship only on releases.herdr.dev; checksums come from each version's
 # manifest. bin_path runs hc from inside its signed `Herdr Core.app` so macOS
@@ -118,15 +118,15 @@ java = "temurin-25.0.5.1+2.0.LTS"
 "http:herdr-core" = { version = "0.1.23", os = ["macos"], url = 'https://releases.herdr.dev/core/{{ version }}/herdr-core-macos-{{ arch(arm64="aarch64", x64="x86_64") }}.tar.gz', checksum_url = 'https://releases.herdr.dev/core/{{ version }}/manifest.json', checksum_expr = '"sha256:" + filter(values(fromJSON(body).targets), { #.url == url })[0].sha256', bin_path = "Herdr Core.app/Contents/MacOS" }
 
 # pipx itself (prerequisite for any `pipx:` backend entries)
-pipx = "1.18.16"
+pipx = "1.22.0"
 
 # Node tools via npm
-"npm:@openai/codex" = "0.169.0"
-"npm:@playwright/mcp" = "0.0.85"
-"npm:@owloops/claude-powerline" = "1.32.8"
-"npm:@tobilu/qmd" = "2.8.3"
+"npm:@openai/codex" = "0.180.0"
+"npm:@playwright/mcp" = "0.0.88"
+"npm:@owloops/claude-powerline" = "1.34.0"
+"npm:@tobilu/qmd" = "2.9.0"
 "npm:bktide" = "1.0.1782920867"
-"npm:ccusage" = "20.0.51"
+"npm:ccusage" = "20.1.4"
 "npm:git-mob" = "4.0.1"
 "npm:obsidian-headless" = "0.0.14"
 
