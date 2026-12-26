@@ -165,3 +165,37 @@ EOF
 	# Should still produce valid shell syntax
 	assert_valid_shell "$output"
 }
+
+# Render the Linux script and run it with stubbed tools: nothing is installed,
+# /usr is mounted with the options in $1, and any dnf call is recorded.
+run_with_usr_options() {
+	local bin="$TEST_TMPDIR/bin"
+	mkdir -p "$bin"
+	cat >"$TEST_TMPDIR/run-config.toml" <<EOF
+[data]
+    chezmoi = { os = "linux", homeDir = "$TEST_HOME_DIR", sourceDir = "$TEST_SOURCE_DIR" }
+    packages = { linux = { dnf = ["git", "zsh"], apt = ["git", "zsh"] } }
+EOF
+	printf '#!/bin/sh\nexit 1\n' >"$bin/rpm"
+	printf '#!/bin/sh\necho "%s"\n' "$1" >"$bin/findmnt"
+	printf '#!/bin/sh\necho "$@" >>"%s"\n' "$TEST_TMPDIR/dnf-calls" >"$bin/dnf"
+	printf '#!/bin/sh\nexec "$@"\n' >"$bin/sudo"
+	chmod +x "$bin"/*
+
+	chezmoi execute-template --config "$TEST_TMPDIR/run-config.toml" \
+		--file home/run_onchange_before_00-install-packages-linux.sh.tmpl >"$TEST_TMPDIR/script.sh"
+	PATH="$bin:$PATH" run bash "$TEST_TMPDIR/script.sh"
+}
+
+@test "names missing packages and carries on where /usr is read-only" {
+	run_with_usr_options "ro,relatime,seclabel"
+	[ "$status" -eq 0 ]
+	[[ "$output" == *"git zsh"* ]]
+	[ ! -e "$TEST_TMPDIR/dnf-calls" ]
+}
+
+@test "installs missing packages where /usr is writable" {
+	run_with_usr_options "rw,relatime,errors=remount-ro"
+	[ "$status" -eq 0 ]
+	[ "$(cat "$TEST_TMPDIR/dnf-calls")" = "install -y git zsh" ]
+}

@@ -41,6 +41,13 @@ if [ "${#missing[@]}" -eq 0 ]; then
     exit 0
 fi
 
+# An image-based system (bootc, ostree) mounts /usr read-only, so its packages
+# come from its image and no install can succeed. Carry on without them.
+if findmnt --noheadings --output OPTIONS --target /usr 2>/dev/null | grep -q '^ro\(,\|$\)'; then
+    echo "warning: /usr is read-only, so these packages have to come from the system image: ${missing[*]}" >&2
+    exit 0
+fi
+
 # Containers commonly run as root with no sudo installed
 sudo=()
 if [ "$(id -u)" -ne 0 ]; then
