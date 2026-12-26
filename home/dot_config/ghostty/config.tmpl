@@ -27,6 +27,17 @@ window-show-tab-bar = never
 keybind = ctrl+shift+d=new_split:right
 keybind = ctrl+shift+e=new_split:down
 keybind = ctrl+shift+w=close_tab
+
+# The desktop's copy and paste shortcuts send these two chords
+keybind = ctrl+insert=copy_to_clipboard
+keybind = shift+insert=paste_from_clipboard
+
+# Send these as CSI-u, so TUIs and tmux can tell them from Enter and Alt+Enter
+keybind = shift+enter=csi:13;2u
+keybind = alt+shift+enter=csi:13;4u
+
+# https://github.com/ghostty-org/ghostty/discussions/3224
+async-backend = epoll
 {{ end -}}
 
 # Theme
