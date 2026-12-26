@@ -7,7 +7,12 @@
 # moves it to a new tag but records it as unpinned, so a changed version is
 # removed and installed afresh.
 #
+# Every gh extension command needs a login, so a signed-out machine skips them.
+# Rendering the login state makes the first apply after `gh auth login` run this
+# again.
+#
 # gh-extensions hash: {{ include ".chezmoidata/gh-extensions.yaml" | sha256sum }}
+# gh signed in: {{ output "sh" "-c" "gh auth token >/dev/null 2>&1 && echo true || echo false" | trim }}
 
 [ -n "${DEBUG:-}" ] && set -o xtrace
 set -o errexit
@@ -18,6 +23,12 @@ set -o pipefail
 # apply, so the shim may not exist yet when this is rendered.
 if ! command -v gh >/dev/null 2>&1; then
     echo "gh not found, skipping gh extension install"
+    exit 0
+fi
+
+if ! gh auth token >/dev/null 2>&1; then
+    echo "gh is not signed in, skipping gh extension install"
+    echo "sign in with: gh auth login, then run: chezmoi apply"
     exit 0
 fi
 

@@ -58,6 +58,46 @@ DATA="home/.chezmoidata/gh-extensions.yaml"
 	[[ "$output" == *"gh not found"* ]]
 }
 
+# Writes a gh that is signed in or not, and logs any other command it is given.
+stub_gh() {
+	mkdir -p "$BATS_TEST_TMPDIR/bin"
+	cat >"$BATS_TEST_TMPDIR/bin/gh" <<-EOF
+		#!/bin/sh
+		[ "\$1 \$2" = "auth token" ] && exit $1
+		echo "gh \$*" >>"$BATS_TEST_TMPDIR/gh.log"
+	EOF
+	chmod +x "$BATS_TEST_TMPDIR/bin/gh"
+	PATH="$BATS_TEST_TMPDIR/bin:$PATH"
+}
+
+@test "skips without failing when gh is signed out" {
+	stub_gh 1
+	chezmoi execute-template --file "$SCRIPT" >"$BATS_TEST_TMPDIR/script"
+
+	run bash "$BATS_TEST_TMPDIR/script"
+	[ "$status" -eq 0 ]
+	[[ "$output" == *"gh auth login"* ]]
+	[ ! -e "$BATS_TEST_TMPDIR/gh.log" ]
+}
+
+@test "installs the extensions when gh is signed in" {
+	stub_gh 0
+	chezmoi execute-template --file "$SCRIPT" >"$BATS_TEST_TMPDIR/script"
+
+	run bash "$BATS_TEST_TMPDIR/script"
+	[ "$status" -eq 0 ]
+	grep -q 'gh extension install .* --pin' "$BATS_TEST_TMPDIR/gh.log"
+}
+
+@test "re-runs after signing in to gh" {
+	stub_gh 1
+	signed_out="$(chezmoi execute-template --file "$SCRIPT")"
+	stub_gh 0
+	signed_in="$(chezmoi execute-template --file "$SCRIPT")"
+
+	[ "$signed_out" != "$signed_in" ]
+}
+
 @test "renders on darwin too — extensions are not linux-specific" {
 	run chezmoi execute-template --config "$(chezmoi_config darwin)" --file "$SCRIPT"
 	[ "$status" -eq 0 ]
