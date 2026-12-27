@@ -39,9 +39,12 @@ Library/LaunchAgents/app.getmoshi.moshi-hook.plist
 .config/thresh/token
 {{ end }}
 
-# Feishin's themes, only where the Flatpak is installed. Select them once in the
+# Feishin's themes and mini player shortcut, only where the Flatpak is installed. Select them once in the
 # app: Settings > General > Theme, "Use system theme", then Kiln Dark and Kiln Light.
 {{ if not (stat (joinPath .chezmoi.homeDir ".var/app/org.jeffvli.feishin")) }}
 .var
 .var/**
+.config/hypr
+.config/hypr/**
+.local/bin/feishin-mini
 {{ end }}

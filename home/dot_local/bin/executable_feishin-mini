@@ -1,0 +1,39 @@
+#!/bin/bash
+# Toggle Feishin between its normal tile and a mini player in the bottom-right
+# corner, on top, on every workspace. The kiln theme shows only the player when
+# the window is this short.
+set -euo pipefail
+
+margin=8
+
+window() { hyprctl clients -j | jq -c 'first(.[] | select(.class == "feishin")) // empty'; }
+dispatch() { hyprctl dispatch "hl.dsp.window.$1" >/dev/null; }
+
+client=$(window)
+if [[ -z $client ]]; then
+	exec uwsm-app -- flatpak run org.jeffvli.feishin
+fi
+
+sel="window = \"address:$(jq -r .address <<<"$client")\""
+
+if [[ $(jq .pinned <<<"$client") == true ]]; then
+	dispatch "pin({ $sel })"
+	dispatch "float({ $sel, action = \"off\" })"
+	exit
+fi
+
+workspace=$(hyprctl activeworkspace -j | jq -r .id)
+dispatch "move({ $sel, workspace = \"$workspace\", follow = false })"
+dispatch "float({ $sel, action = \"on\" })"
+# Feishin has a minimum size, so ask for less and place the window by what it got.
+dispatch "resize({ $sel, x = 480, y = 120 })"
+sleep 0.1
+size=$(window | jq -c .size)
+
+# The usable corner of the focused monitor, in logical pixels.
+read -r x y < <(hyprctl monitors -j | jq -r --argjson size "$size" --argjson m "$margin" '
+  first(.[] | select(.focused)) |
+  (if .transform % 2 == 1 then [.height, .width] else [.width, .height] end) as [$w, $h] |
+  "\(.x + ($w / .scale | floor) - .reserved[2] - $size[0] - $m) \(.y + ($h / .scale | floor) - .reserved[3] - $size[1] - $m)"')
+dispatch "move({ $sel, x = $x, y = $y })"
+dispatch "pin({ $sel })"

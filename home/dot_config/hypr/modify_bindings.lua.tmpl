@@ -1,0 +1,15 @@
+#!/bin/bash
+# Add the mini player shortcut to Hyprland's bindings and keep everything else.
+set -euo pipefail
+
+bindings=$(cat)
+if [[ -n $bindings ]]; then
+  printf '%s\n' "$bindings"
+fi
+if [[ $bindings != *feishin-mini* ]]; then
+  cat <<'LUA'
+
+-- Feishin as a mini player in the corner, and back.
+o.bind("SUPER + ALT + M", "Mini player", os.getenv("HOME") .. "/.local/bin/feishin-mini")
+LUA
+fi
