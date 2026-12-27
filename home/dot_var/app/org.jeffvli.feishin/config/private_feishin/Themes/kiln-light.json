@@ -1,0 +1,76 @@
+{
+  "app": {
+    "background-noise": "none",
+    "content-max-width": "1600px",
+    "kiln-accent": "#8839ef",
+    "kiln-border": "#acb0be",
+    "kiln-canvas": "#dce0e8",
+    "kiln-cover-line": "rgb(76 79 105 / 14%)",
+    "kiln-on-accent": "#eff1f5",
+    "kiln-raised": "#ccd0da",
+    "kiln-shadow-far": "0 2px 6px rgb(76 79 105 / 18%), 0 28px 56px -20px rgb(76 79 105 / 50%)",
+    "kiln-shadow-near": "0 1px 2px rgb(76 79 105 / 22%), 0 6px 14px -4px rgb(76 79 105 / 34%)",
+    "overlay-header": "none",
+    "overlay-subheader": "none",
+    "root-font-size": "14px",
+    "scrollbar-handle-active-background": "#acb0be",
+    "scrollbar-handle-background": "#ccd0da",
+    "scrollbar-handle-border-radius": "3px",
+    "scrollbar-handle-hover-background": "#acb0be",
+    "scrollbar-size": "6px"
+  },
+  "colors": {
+    "background": "#eff1f5",
+    "background-alternate": "#e6e9ef",
+    "black": "#000000",
+    "foreground": "#4c4f69",
+    "foreground-muted": "#5c5f77",
+    "primary": "#8839ef",
+    "state-error": "#d20f39",
+    "state-info": "#1e66f5",
+    "state-success": "#40a02b",
+    "state-warning": "#df8e1d",
+    "surface": "#ccd0da",
+    "surface-foreground": "#4c4f69",
+    "white": "#ffffff"
+  },
+  "mantineOverride": {
+    "fontSizes": {
+      "2xl": "18px",
+      "3xl": "18px",
+      "4xl": "24px",
+      "5xl": "24px",
+      "lg": "14px",
+      "md": "12px",
+      "sm": "12px",
+      "xl": "14px",
+      "xs": "11px"
+    },
+    "lineHeights": {
+      "lg": "20px",
+      "md": "16px",
+      "sm": "16px",
+      "xl": "20px",
+      "xs": "14px"
+    },
+    "radius": {
+      "lg": "6px",
+      "md": "6px",
+      "sm": "6px",
+      "xl": "6px",
+      "xs": "4px"
+    },
+    "spacing": {
+      "2xl": "32px",
+      "lg": "16px",
+      "md": "12px",
+      "sm": "8px",
+      "xl": "24px",
+      "xs": "4px"
+    }
+  },
+  "mode": "light",
+  "stylesheets": [
+    "kiln/kiln.css"
+  ]
+}

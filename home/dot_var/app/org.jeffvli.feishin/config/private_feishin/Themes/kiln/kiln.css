@@ -1,0 +1,131 @@
+/* kiln's layout for Feishin, shared by the dark and light themes. Colours come
+   from the theme's variables. Sizes follow docs/design-language.md. */
+:root[data-theme^='kiln'] {
+--kiln-player: 48px; --kiln-row: 28px; --kiln-ease: 0.3s cubic-bezier(0.22, 1, 0.36, 1); --theme-colors-primary: var(--theme-kiln-accent) !important; --theme-colors-primary-filled: var(--theme-kiln-accent) !important; --mantine-color-primary-filled: var(--theme-kiln-accent) !important; --theme-colors-border: var(--theme-kiln-raised) !important; --theme-colors-primary-contrast: var(--theme-kiln-on-accent) !important; --mantine-primary-color-contrast: var(--theme-kiln-on-accent) !important;
+body { background: var(--theme-colors-background); font-size: 12px; line-height: 16px; }
+::placeholder { color: var(--theme-colors-foreground-muted) !important; opacity: 1; }
+
+/* The window manager draws the frame: no title bar. The player is a strip along the bottom. */
+#default-layout { grid-template-areas: 'window-bar' 'main-content' 'player'; grid-template-rows: 0 calc(100vh - var(--kiln-player)) var(--kiln-player); }
+.fs-window-bar-module-window-bar { display: none; }
+.fs-native-scroll-area-module-scroll-area { height: 100%; }
+.fs-sidebar-module-container.fs-sidebar-module-container, .fs-collapsed-sidebar-module-sidebar-container.fs-collapsed-sidebar-module-sidebar-container { max-height: calc(100vh - var(--kiln-player)); }
+
+/* Player: transport, track, tools. Progress is a line along its upper edge. */
+#player-bar { position: relative; background: var(--theme-colors-background-alternate); }
+.fs-playerbar-module-container { border: 0; }
+.fs-playerbar-module-controls-grid { grid-template: 100% / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; height: calc(100% - 4px); margin-top: 4px; }
+.fs-playerbar-module-center-grid-item { order: 1; align-items: flex-start; padding-left: 8px; overflow: visible; }
+.fs-playerbar-module-left-grid-item { order: 2; }
+.fs-playerbar-module-right-grid-item { order: 3; }
+.fs-left-controls-module-left-controls-container { align-items: center; justify-content: center; padding: 0; }
+.fs-left-controls-module-image-wrapper { flex: 0 0 40px; width: 40px; padding: 0 8px 0 0; }
+/* The sidebar's large cover replaces this one, which otherwise lingers over the title. */
+&:has(.fs-sidebar-module-image-container) .fs-left-controls-module-image-wrapper { display: none; }
+.fs-left-controls-module-image { width: 32px; height: 32px; }
+.fs-left-controls-module-metadata-stack { width: auto; min-width: 0; gap: 0; }
+.fs-left-controls-module-line-item { width: auto; max-width: 100%; line-height: 16px; }
+.fs-left-controls-module-line-item.song-album { display: none; }
+.fs-center-controls-module-controls-container { height: var(--kiln-row); }
+.fs-center-controls-module-buttons-container { gap: 2px; }
+.fs-playerbar-module-right-grid-item > div { flex-direction: row-reverse !important; align-items: center !important; justify-content: flex-start; gap: 8px; padding: 0 8px !important; }
+.fs-playerbar-module-right-grid-item > div > div { height: auto !important; flex-wrap: nowrap; gap: 2px !important; }
+.fs-playerbar-module-right-grid-item > div > div:first-child { order: 1; gap: 8px !important; }
+#player-bar .fs-action-icon-module-root { width: var(--kiln-row); height: var(--kiln-row); min-width: 0; min-height: 0; border-radius: 6px; background: transparent; color: var(--theme-colors-foreground); }
+#player-bar .fs-action-icon-module-root:hover { background: var(--theme-kiln-raised); }
+#player-bar .fs-player-button-module-main, #player-bar .fs-player-button-module-main:hover { background: var(--theme-kiln-accent) !important; }
+#player-bar .fs-player-button-module-main svg { color: var(--theme-kiln-on-accent); fill: var(--theme-kiln-on-accent); stroke: var(--theme-kiln-on-accent); }
+
+.fs-playerbar-slider-module-slider-container { display: contents; }
+.fs-playerbar-slider-module-slider-wrapper { position: absolute; inset: 0 0 auto 0; z-index: 5; align-items: flex-start; height: 4px; overflow: visible; }
+.fs-playerbar-slider-module-slider-wrapper .mantine-Slider-root { --slider-size: 4px !important; --slider-radius: 0 !important; padding: 0; }
+.fs-playerbar-slider-module-slider-wrapper .mantine-Slider-trackContainer { height: 4px; margin: 0; }
+.fs-playerbar-slider-module-slider-wrapper .mantine-Slider-track { margin: 0; }
+.fs-playerbar-slider-module-slider-wrapper .mantine-Slider-trackContainer::before { position: absolute; inset: -8px 0; content: ''; }
+.fs-playerbar-slider-module-slider-wrapper .fs-slider-module-track { height: 4px; }
+.fs-playerbar-module-right-grid-item .fs-slider-module-track { height: 4px; }
+.fs-left-controls-module-line-item > * { height: 16px; min-height: 0; }
+#player-bar .fs-left-controls-module-line-item .fs-action-icon-module-root { width: 16px; height: 16px; }
+.fs-slider-module-track::before { background: var(--theme-kiln-raised) !important; }
+.fs-playerbar-slider-module-bar.fs-playerbar-slider-module-bar { background: var(--theme-kiln-accent); }
+.fs-playerbar-slider-module-slider-wrapper .fs-playerbar-slider-module-bar { border-radius: 0 2px 2px 0 !important; }
+.fs-playerbar-slider-module-thumb.fs-playerbar-slider-module-thumb { border-radius: 50% !important; width: 10px; height: 10px; background: var(--theme-kiln-accent); border: 0; }
+.fs-playerbar-slider-module-slider-value-wrapper { position: absolute; top: 4px; display: flex; align-items: center; height: calc(var(--kiln-player) - 4px); font-variant-numeric: tabular-nums; }
+.fs-playerbar-slider-module-slider-value-wrapper:first-child { left: 226px; width: 36px; text-align: right; }
+.fs-playerbar-slider-module-slider-value-wrapper:last-child { left: 276px; }
+.fs-playerbar-slider-module-slider-value-wrapper:last-child::before { position: absolute; left: -9px; color: var(--theme-colors-foreground-muted); font-size: 11px; content: '/'; }
+
+/* The volume line shows the level; no number on top of it. */
+.fs-playerbar-module-right-grid-item .mantine-Slider-label { display: none !important; }
+&:has(.fs-playerbar-module-right-grid-item :hover + .mantine-Slider-root) .mantine-Tooltip-tooltip { display: none !important; }
+
+/* Sidebar */
+.fs-left-sidebar-module-container { border-color: var(--theme-kiln-raised); }
+.fs-sidebar-module-accordion-control.fs-sidebar-module-accordion-control { min-height: var(--kiln-row); color: var(--theme-colors-foreground-muted); }
+.fs-sidebar-module-accordion-control .fs-text-module-root { color: var(--theme-colors-foreground-muted); font-size: 11px; }
+.fs-sidebar-item-module-root { height: var(--kiln-row); border-radius: 6px; }
+.fs-sidebar-item-module-root:hover { background: var(--theme-kiln-raised); }
+/* Accent text needs the plain surface behind it, so the selected row tints only its icon. */
+.fs-sidebar-item-module-link.fs-sidebar-item-module-active { background: var(--theme-kiln-raised); color: var(--theme-colors-foreground); }
+.fs-sidebar-item-module-active svg { color: var(--theme-kiln-accent); fill: var(--theme-kiln-accent); }
+.fs-sidebar-playlist-list-module-image-container { width: 32px; min-width: 32px; height: 32px; }
+.fs-sidebar-playlist-list-module-metadata { gap: 0; }
+.fs-sidebar-playlist-list-module-controls { padding: 0 4px; }
+
+/* Covers bring the colour: no washes, blurs or shadows behind them. */
+.fs-library-background-overlay-module-overlay, .fs-library-background-overlay-module-background-overlay, .fs-library-background-overlay-module-background-image-stack, .fs-feature-carousel-module-blurred-background { display: none; }
+.fs-feature-carousel-module-carousel-item .overlay { display: none; }
+h1, h2, h3, h4 { font-weight: 600 !important; letter-spacing: -0.01em; }
+main h1 { font-size: 24px; line-height: 32px; }
+main h2 { font-size: 18px; line-height: 24px; }
+main h3, main h4 { font-size: 14px; line-height: 20px; }
+.fs-library-header-module-library-header { min-height: 0; padding: 24px; grid-template-columns: 160px minmax(0, 1fr); grid-template-areas: 'image info'; justify-items: start; }
+.fs-library-header-module-library-header .fs-library-header-module-image, .fs-library-header-module-library-header .item-image-placeholder { width: 160px !important; height: 160px; border-radius: 6px; }
+.fs-library-header-module-image-section { filter: none; }
+.fs-library-header-module-metadata-section { align-items: flex-start; justify-content: flex-end; text-align: left; }
+.fs-library-header-module-title { font-size: 24px !important; line-height: 32px !important; }
+
+input.mantine-Input-input, input.mantine-TextInput-input { background: var(--theme-colors-background) !important; border: 1px solid var(--theme-kiln-raised) !important; }
+input.mantine-Input-input:focus, input.mantine-TextInput-input:focus { border-color: var(--theme-kiln-accent) !important; }
+.mantine-Pagination-control[data-active] { color: var(--theme-kiln-on-accent) !important; }
+.fs-library-header-bar-module-play-button-container button { width: var(--kiln-row) !important; height: var(--kiln-row) !important; min-width: 0; min-height: 0; border-radius: 6px !important; background: var(--theme-kiln-accent) !important; opacity: 1; }
+.fs-library-header-bar-module-play-button-container svg { width: 14px; height: 14px; color: var(--theme-kiln-on-accent) !important; fill: var(--theme-kiln-on-accent) !important; }
+
+.mantine-Badge-root, .mantine-Pill-root, .mantine-Pill-label { color: var(--theme-colors-foreground) !important; }
+
+/* One filled button per view; the rest are quiet. */
+.fs-play-button-module-wide-text-button.fs-play-button-module-wide-text-button { height: var(--kiln-row); padding: 0 12px; background: var(--theme-kiln-raised) !important; color: var(--theme-colors-foreground) !important; border-radius: 6px; }
+.fs-play-button-module-wide-text-button * { color: inherit !important; background: transparent !important; }
+.fs-play-button-module-wide-text-button svg { stroke: currentcolor; }
+.fs-play-button-module-wide-text-button:first-child { background: var(--theme-kiln-accent) !important; color: var(--theme-kiln-on-accent) !important; }
+.fs-play-button-module-wide-text-button:first-child svg { fill: currentcolor; }
+
+/* Home: the feature is a row, not a banner. */
+.fs-feature-carousel-module-single-carousel-container { border: 1px solid var(--theme-kiln-raised); background: var(--theme-colors-background-alternate); }
+.fs-feature-carousel-module-single-carousel-container .fs-feature-carousel-module-carousel, .fs-feature-carousel-module-single-carousel-container .fs-feature-carousel-module-carousel-item, .fs-feature-carousel-module-single-carousel-container .fs-feature-carousel-module-carousel-item .fs-feature-carousel-module-content { min-height: 0; padding: 0; }
+.fs-feature-carousel-module-single-carousel-container .fs-feature-carousel-module-carousel-item .fs-feature-carousel-module-content { align-items: center; padding: 12px; gap: 16px; }
+.fs-feature-carousel-module-single-carousel-container .fs-feature-carousel-module-album-image-container { width: 96px; max-width: 96px; filter: none !important; }
+.fs-feature-carousel-module-metadata-section > * { gap: 4px !important; }
+.fs-feature-carousel-module-metadata-section h1 { color: var(--theme-colors-foreground); font-size: 18px !important; line-height: 24px !important; text-shadow: none; }
+.fs-feature-carousel-module-metadata-section :not(h1) { color: var(--theme-colors-foreground-muted); font-size: 12px !important; font-weight: 400 !important; line-height: 16px !important; text-shadow: none; }
+.fs-feature-carousel-module-nav-arrow-left, .fs-feature-carousel-module-nav-arrow-right { background: var(--theme-kiln-raised) !important; color: var(--theme-colors-foreground); border-color: var(--theme-kiln-border); }
+.fs-featured-genres-module-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.fs-featured-genres-module-genre-container { min-height: var(--kiln-row); background: var(--theme-kiln-raised); border-radius: 6px; }
+.fs-featured-genres-module-genre-container::before { z-index: 2; top: 10px; bottom: auto; left: 10px; width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px var(--theme-kiln-border); }
+.fs-featured-genres-module-genre-link { min-height: var(--kiln-row); padding: 0 12px 0 26px; font-size: 12px; }
+.fs-featured-genres-module-genre-name { margin-right: 0; }
+
+/* Covers sit just above the page: a hairline and a close shadow, wider for a large cover. */
+.fs-item-card-module-container { overflow: visible; }
+.fs-item-card-module-image-container { border-radius: 6px; box-shadow: var(--theme-kiln-shadow-near); }
+
+.fs-item-card-module-image-container.fs-item-card-module-is-round { border-radius: 50%; }
+.fs-item-card-module-image-container img { border-radius: inherit; outline: 1px solid var(--theme-kiln-cover-line); outline-offset: -1px; }
+.fs-library-header-module-image-section, .fs-feature-carousel-module-album-image-container { border-radius: 6px; box-shadow: var(--theme-kiln-shadow-near); filter: none !important; }
+
+/* Full-screen player: the cover on the canvas. */
+.fs-full-screen-player-module-container { background: var(--theme-kiln-canvas) !important; }
+.fs-full-screen-player-module-background-image, .fs-full-screen-player-module-background-image-overlay, .fs-full-screen-player-module-background-overlay { display: none; }
+.fs-full-screen-player-image-module-image, .fs-full-screen-player-image-module-image-container { filter: none !important; }
+.fs-full-screen-player-image-module-image-container img { border-radius: 6px; filter: none !important; box-shadow: var(--theme-kiln-shadow-far); }
+}
