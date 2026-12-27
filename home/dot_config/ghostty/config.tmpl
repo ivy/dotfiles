@@ -1,7 +1,8 @@
 # Ghostty configuration
 # Font Configuration
 font-family = FiraCode Nerd Font Mono
-font-size = 14
+{{/* A point is 1 px on macOS and 1.33 px on Linux. */ -}}
+font-size = {{ if eq .chezmoi.os "darwin" }}14{{ else }}9{{ end }}
 font-feature = +calt,+liga,+dlig
 
 # Shell Integration
