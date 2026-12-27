@@ -1,0 +1,16 @@
+#!/bin/bash
+# Give Caps Lock its own job back and keep everything else in Hyprland's input
+# settings. Omarchy makes it the Compose key, which moves to Right Alt.
+set -euo pipefail
+
+input=$(cat)
+if [[ -n $input ]]; then
+  printf '%s\n' "$input"
+fi
+if [[ $input != *'kb_options = "compose:ralt"'* ]]; then
+  cat <<'LUA'
+
+-- Caps Lock is Caps Lock. Compose (emoji and accents) is Right Alt.
+hl.config({ input = { kb_options = "compose:ralt" } })
+LUA
+fi

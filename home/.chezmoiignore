@@ -44,7 +44,12 @@ Library/LaunchAgents/app.getmoshi.moshi-hook.plist
 {{ if not (stat (joinPath .chezmoi.homeDir ".var/app/org.jeffvli.feishin")) }}
 .var
 .var/**
+.config/hypr/bindings.lua
+.local/bin/feishin-mini
+{{ end }}
+
+# Hyprland's settings, only where Hyprland is set up.
+{{ if not (stat (joinPath .chezmoi.homeDir ".config/hypr")) }}
 .config/hypr
 .config/hypr/**
-.local/bin/feishin-mini
 {{ end }}
