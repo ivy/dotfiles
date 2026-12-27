@@ -11,14 +11,12 @@ body { background: var(--theme-colors-background); font-size: 12px; line-height:
 .fs-native-scroll-area-module-scroll-area { height: 100%; }
 .fs-sidebar-module-container.fs-sidebar-module-container, .fs-collapsed-sidebar-module-sidebar-container.fs-collapsed-sidebar-module-sidebar-container { max-height: calc(100vh - var(--kiln-player)); }
 
-/* Player: transport, track, tools. Progress is a line along its upper edge. */
+/* Player, at every size: track on the left, transport in the centre, volume and extras on the right. Progress is a line along its upper edge. */
 #player-bar { position: relative; background: var(--theme-colors-background-alternate); }
 .fs-playerbar-module-container { border: 0; }
-.fs-playerbar-module-controls-grid { grid-template: 100% / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; height: calc(100% - 4px); margin-top: 4px; }
-.fs-playerbar-module-center-grid-item { order: 1; align-items: flex-start; padding-left: 8px; overflow: visible; }
-.fs-playerbar-module-left-grid-item { order: 2; }
-.fs-playerbar-module-right-grid-item { order: 3; }
-.fs-left-controls-module-left-controls-container { align-items: center; justify-content: center; padding: 0; }
+.fs-playerbar-module-controls-grid { grid-template: 100% / minmax(0, 1fr) 300px minmax(0, 1fr); gap: 8px; height: calc(100% - 4px); margin-top: 4px; }
+.fs-playerbar-module-center-grid-item { align-items: center; overflow: visible; }
+.fs-left-controls-module-left-controls-container { align-items: center; justify-content: flex-start; padding: 0 0 0 8px; }
 .fs-left-controls-module-image-wrapper { flex: 0 0 40px; width: 40px; padding: 0 8px 0 0; }
 /* The sidebar's large cover replaces this one, which otherwise lingers over the title. */
 &:has(.fs-sidebar-module-image-container) .fs-left-controls-module-image-wrapper { display: none; }
@@ -34,6 +32,8 @@ body { background: var(--theme-colors-background); font-size: 12px; line-height:
 #player-bar .fs-action-icon-module-root { width: var(--kiln-row); height: var(--kiln-row); min-width: 0; min-height: 0; border-radius: 6px; background: transparent; color: var(--theme-colors-foreground); }
 #player-bar .fs-action-icon-module-root:hover { background: var(--theme-kiln-raised); }
 #player-bar .fs-player-button-module-main, #player-bar .fs-player-button-module-main:hover { background: var(--theme-kiln-accent) !important; }
+#player-bar .fs-player-button-module-main { transition: filter 0.2s ease-out; }
+#player-bar .fs-player-button-module-main:hover { filter: brightness(1.1); }
 #player-bar .fs-player-button-module-main svg { color: var(--theme-kiln-on-accent); fill: var(--theme-kiln-on-accent); stroke: var(--theme-kiln-on-accent); }
 
 .fs-playerbar-slider-module-slider-container { display: contents; }
@@ -51,26 +51,46 @@ body { background: var(--theme-colors-background); font-size: 12px; line-height:
 .fs-playerbar-slider-module-slider-wrapper .fs-playerbar-slider-module-bar { border-radius: 0 2px 2px 0 !important; }
 .fs-playerbar-slider-module-thumb.fs-playerbar-slider-module-thumb { border-radius: 50% !important; width: 10px; height: 10px; background: var(--theme-kiln-accent); border: 0; }
 .fs-playerbar-slider-module-slider-value-wrapper { position: absolute; top: 4px; display: flex; align-items: center; height: calc(var(--kiln-player) - 4px); font-variant-numeric: tabular-nums; }
-.fs-playerbar-slider-module-slider-value-wrapper:first-child { left: 226px; width: 36px; text-align: right; }
-.fs-playerbar-slider-module-slider-value-wrapper:last-child { left: 276px; }
-.fs-playerbar-slider-module-slider-value-wrapper:last-child::before { position: absolute; left: -9px; color: var(--theme-colors-foreground-muted); font-size: 11px; content: '/'; }
+.fs-playerbar-slider-module-slider-value-wrapper:first-child { right: calc(50% + 112px); }
+.fs-playerbar-slider-module-slider-value-wrapper:last-child { left: calc(50% + 112px); }
+/* Extras give way to the track name as the window narrows. */
+@media (max-width: 1100px) { .fs-playerbar-module-right-grid-item > div > div:first-child { display: none; } }
+@media (max-width: 960px) { .fs-playerbar-module-right-grid-item > div > div:nth-child(2) > .fs-action-icon-module-root:nth-child(-n+4) { display: none; } }
 
 /* The volume line shows the level; no number on top of it. */
 .fs-playerbar-module-right-grid-item .mantine-Slider-label { display: none !important; }
 &:has(.fs-playerbar-module-right-grid-item :hover + .mantine-Slider-root) .mantine-Tooltip-tooltip { display: none !important; }
 
+/* The arrow stays an arrow over controls, as in a desktop app. Text fields, drag handles and disabled controls keep their own. */
+:is(a, button, summary, label, select, [role='button'], [role='tab'], [role='menuitem'], [role='option'], [role='switch'], [role='radio'], [role='checkbox'], input:is([type='checkbox'], [type='radio'], [type='button'], [readonly]), .mantine-Slider-root, .mantine-Slider-root *, .fs-text-module-link, .fs-text-title-module-link, .fs-left-controls-module-image, .fs-context-menu-module-item, .fs-dropdown-menu-module-item, .fs-item-card-module-image-container, .fs-item-table-list-column-module-data-row, .fs-sidebar-playlist-list-module-row, [style*='cursor: pointer']):not(:disabled, [data-disabled='true'], [aria-disabled='true'], [style*='cursor: grab']) { cursor: default !important; }
+:is(a, button, [role='button']):not(:disabled, [data-disabled='true'], [style*='cursor: grab']) > :is(span, div, svg, img, p) { cursor: inherit; }
+
 /* Sidebar */
+/* Feishin stops the sidebar at 260 px. Dragged all the way in, it snaps to 200 px. */
+.fs-main-content-module-main-content-container[style*='--sidebar-width: 260px'] { --sidebar-width: 200px !important; }
+/* The three buttons keep their size; the search field takes what is left. */
+.fs-action-bar-module-container .mantine-Grid-inner { flex-wrap: nowrap; }
+.fs-action-bar-module-container .mantine-Grid-col { flex: 1 1 0; min-width: 0; max-width: none; }
+.fs-action-bar-module-container .mantine-Grid-col:last-child { flex: none; width: auto; }
+.fs-action-bar-module-container input { padding-right: 4px; padding-left: 26px; text-overflow: ellipsis; }
+.fs-action-bar-module-container .mantine-Input-section[data-position='left'] { width: 26px; }
+.fs-action-bar-module-container .mantine-Group-root { gap: 4px; }
+.fs-action-bar-module-container .mantine-Button-root { flex: none; width: var(--kiln-row); max-width: none; }
 .fs-left-sidebar-module-container { border-color: var(--theme-kiln-raised); }
 .fs-sidebar-module-accordion-control.fs-sidebar-module-accordion-control { min-height: var(--kiln-row); color: var(--theme-colors-foreground-muted); }
 .fs-sidebar-module-accordion-control .fs-text-module-root { color: var(--theme-colors-foreground-muted); font-size: 11px; }
 .fs-sidebar-item-module-root { height: var(--kiln-row); border-radius: 6px; }
-.fs-sidebar-item-module-root:hover { background: var(--theme-kiln-raised); }
+/* No hover fill: it would read as a second selected tab. */
+.fs-sidebar-item-module-root:hover { background: transparent; }
 /* Accent text needs the plain surface behind it, so the selected row tints only its icon. */
 .fs-sidebar-item-module-link.fs-sidebar-item-module-active { background: var(--theme-kiln-raised); color: var(--theme-colors-foreground); }
 .fs-sidebar-item-module-active svg { color: var(--theme-kiln-accent); fill: var(--theme-kiln-accent); }
 .fs-sidebar-playlist-list-module-image-container { width: 32px; min-width: 32px; height: 32px; }
 .fs-sidebar-playlist-list-module-metadata { gap: 0; }
 .fs-sidebar-playlist-list-module-controls { padding: 0 4px; }
+/* At 200 px only Play fits beside the name; the rest are in the playlist's menu. */
+.fs-main-content-module-main-content-container[style*='--sidebar-width: 260px'] .fs-sidebar-playlist-list-module-controls button:not(:first-of-type) { display: none; }
+.fs-main-content-module-main-content-container[style*='--sidebar-width: 260px'] .fs-sidebar-playlist-list-module-row-hover :is(.fs-sidebar-playlist-list-module-metadata, .fs-sidebar-playlist-list-module-compact-name) { margin-right: 28px; }
 
 /* Covers bring the colour: no washes, blurs or shadows behind them. */
 .fs-library-background-overlay-module-overlay, .fs-library-background-overlay-module-background-overlay, .fs-library-background-overlay-module-background-image-stack, .fs-feature-carousel-module-blurred-background { display: none; }
@@ -108,12 +128,27 @@ input.mantine-Input-input:focus, input.mantine-TextInput-input:focus { border-co
 .fs-feature-carousel-module-metadata-section > * { gap: 4px !important; }
 .fs-feature-carousel-module-metadata-section h1 { color: var(--theme-colors-foreground); font-size: 18px !important; line-height: 24px !important; text-shadow: none; }
 .fs-feature-carousel-module-metadata-section :not(h1) { color: var(--theme-colors-foreground-muted); font-size: 12px !important; font-weight: 400 !important; line-height: 16px !important; text-shadow: none; }
-.fs-feature-carousel-module-nav-arrow-left, .fs-feature-carousel-module-nav-arrow-right { background: var(--theme-kiln-raised) !important; color: var(--theme-colors-foreground); border-color: var(--theme-kiln-border); }
+/* The cover is 96 px, so its three buttons are sized to fit it, and both arrows sit together at the far end. */
+.fs-feature-carousel-module-single-carousel-container .fs-feature-carousel-module-play-button-overlay { inset: 0; transform: none; }
+.fs-feature-carousel-module-single-carousel-container .fs-play-button-group-module-play-button-group { gap: 4px; }
+.fs-feature-carousel-module-single-carousel-container .fs-play-button-module-play-button { flex: none; width: 24px; height: 24px; }
+.fs-feature-carousel-module-single-carousel-container .fs-play-button-module-play-button.fs-play-button-module-fill { width: 28px; height: 28px; }
+.fs-feature-carousel-module-single-carousel-container .fs-play-button-module-play-button svg { width: 14px; height: 14px; }
+.fs-feature-carousel-module-image-section:hover .fs-feature-carousel-module-album-image-container::before { background: none; }
+.fs-feature-carousel-module-single-carousel-container .fs-feature-carousel-module-carousel-item .fs-feature-carousel-module-content .fs-feature-carousel-module-metadata-section { padding-right: 72px; }
+.fs-feature-carousel-module-nav-arrow-left, .fs-feature-carousel-module-nav-arrow-right { width: var(--kiln-row) !important; height: var(--kiln-row) !important; min-width: 0; min-height: 0; border-radius: 6px !important; background: var(--theme-kiln-raised) !important; border-color: var(--theme-kiln-border); }
+:is(.fs-feature-carousel-module-nav-arrow-left, .fs-feature-carousel-module-nav-arrow-right) svg { color: var(--theme-colors-foreground) !important; fill: none !important; }
+.fs-feature-carousel-module-single-carousel-container .fs-feature-carousel-module-nav-arrow-left { right: 44px; left: auto; }
+.fs-feature-carousel-module-single-carousel-container .fs-feature-carousel-module-nav-arrow-right { right: 12px; }
 .fs-featured-genres-module-grid { display: flex; flex-wrap: wrap; gap: 8px; }
 .fs-featured-genres-module-genre-container { min-height: var(--kiln-row); background: var(--theme-kiln-raised); border-radius: 6px; }
 .fs-featured-genres-module-genre-container::before { z-index: 2; top: 10px; bottom: auto; left: 10px; width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px var(--theme-kiln-border); }
 .fs-featured-genres-module-genre-link { min-height: var(--kiln-row); padding: 0 12px 0 26px; font-size: 12px; }
 .fs-featured-genres-module-genre-name { margin-right: 0; }
+/* A genre label opens its genre; playing belongs on that page, not over the label. */
+.fs-featured-genres-module-play-button-wrapper { display: none; }
+.fs-featured-genres-module-genre-link:hover { box-shadow: none; }
+.fs-featured-genres-module-genre-container:hover { background: var(--theme-kiln-border); }
 
 /* Covers sit just above the page: a hairline and a close shadow, wider for a large cover. */
 .fs-item-card-module-container { overflow: visible; }
@@ -123,9 +158,150 @@ input.mantine-Input-input:focus, input.mantine-TextInput-input:focus { border-co
 .fs-item-card-module-image-container img { border-radius: inherit; outline: 1px solid var(--theme-kiln-cover-line); outline-offset: -1px; }
 .fs-library-header-module-image-section, .fs-feature-carousel-module-album-image-container { border-radius: 6px; box-shadow: var(--theme-kiln-shadow-near); filter: none !important; }
 
+/* Hovering a cover shades only the edges its icons sit on, not the picture. */
+.fs-item-card-module-image-container:hover::before { background: linear-gradient(rgb(0 0 0 / 60%), transparent 28%, transparent 72%, rgb(0 0 0 / 70%)); opacity: 1; }
+.fs-item-card-module-image-container .fs-item-card-controls-module-container :is(.fs-action-icon-module-root, .fs-action-icon-module-root svg) { color: #fff !important; }
+:is(.fs-item-card-controls-module-play-button, .fs-play-button-module-play-button).fs-play-button-module-play-button { border-radius: 6px !important; background: var(--theme-colors-background) !important; opacity: 1; box-shadow: var(--theme-kiln-shadow-near); }
+.fs-play-button-module-play-button svg { color: var(--theme-colors-foreground) !important; fill: none !important; stroke: currentcolor !important; }
+:is(.fs-item-card-controls-module-primary, .fs-play-button-module-fill).fs-play-button-module-play-button.fs-play-button-module-play-button { background: var(--theme-kiln-accent) !important; }
+:is(.fs-item-card-controls-module-primary, .fs-play-button-module-fill).fs-play-button-module-play-button svg { color: var(--theme-kiln-on-accent) !important; fill: var(--theme-kiln-on-accent) !important; }
+
+/* In the dark, covers rest dimmed and the one under the pointer or focus comes up to full.
+   What is playing or open stays at full. */
+&[data-theme='kiln-dark'] {
+  .fs-image-module-image-container { opacity: 0.8; transition: opacity 0.2s ease-out; }
+  :is(.fs-item-card-module-container, .fs-item-table-list-column-module-data-row, .fs-sidebar-playlist-list-module-row, .fs-feature-carousel-module-carousel-item, a, button):is(:hover, :focus-within, [data-row-hovered='true']) .fs-image-module-image-container { opacity: 1; }
+  :is(#player-bar, .fs-library-header-module-library-header, .fs-sidebar-module-image-container, .fs-full-screen-player-module-container) .fs-image-module-image-container { opacity: 1; }
+}
+
 /* Full-screen player: the cover on the canvas. */
 .fs-full-screen-player-module-container { background: var(--theme-kiln-canvas) !important; }
 .fs-full-screen-player-module-background-image, .fs-full-screen-player-module-background-image-overlay, .fs-full-screen-player-module-background-overlay { display: none; }
 .fs-full-screen-player-image-module-image, .fs-full-screen-player-image-module-image-container { filter: none !important; }
 .fs-full-screen-player-image-module-image-container img { border-radius: 6px; filter: none !important; box-shadow: var(--theme-kiln-shadow-far); }
+
+/* Pages say what they are through their content: no "Album" or "Artist" above the name, and no scrolling title that only repeats the sidebar. */
+.fs-library-header-module-metadata-section > a:first-child { display: none; }
+.fs-library-header-module-metadata-section > div:first-child .mantine-Group-root > :is(:first-child, :nth-child(2)) { display: none; }
+.fs-library-header-module-metadata-section > div:first-child:not(:has(.mantine-Group-root > :nth-child(3))) { display: none; }
+.fs-animated-page-module-animated-page > .fs-page-header-module-container[style*='absolute']:not(:has(.fs-library-header-bar-module-play-button-container)) { display: none; }
+.fs-animated-page-module-animated-page > .fs-page-header-module-container[style*='absolute'] { height: 44px !important; border-bottom: 1px solid var(--theme-kiln-raised); }
+.fs-library-header-bar-module-header-container { gap: 8px; padding: 0 12px; }
+.fs-library-header-bar-module-header-container .fs-text-title-module-root { font-size: 14px !important; line-height: 20px !important; font-weight: 600 !important; }
+.fs-library-header-module-library-header { padding: 16px 16px 12px; gap: 16px; }
+.fs-library-header-module-library-header-menu .fs-action-icon-module-root { width: var(--kiln-row); height: var(--kiln-row); min-width: 0; min-height: 0; }
+.fs-library-header-module-library-header-menu, .fs-library-header-module-library-header-menu > .mantine-Group-root { gap: 8px; }
+
+/* Album: tracks first; genres, links and notes share one left edge and one label style. */
+.fs-album-detail-content-module-detail-container { gap: 16px; padding: 0 16px 24px; }
+.fs-album-detail-content-module-detail-container > :has(+ .fs-album-detail-content-module-content-layout) { order: 1; }
+.fs-album-detail-content-module-content-layout { gap: 16px; }
+.fs-album-detail-content-module-metadata-column { flex-flow: column nowrap; gap: 16px; align-items: flex-start; text-align: left; }
+.fs-album-detail-content-module-metadata-column > .mantine-Stack-root { gap: 4px; align-items: flex-start; }
+.fs-album-detail-content-module-metadata-column > .mantine-Stack-root > .fs-text-module-root:first-child { color: var(--theme-colors-foreground-muted); font-size: 11px !important; font-weight: 500 !important; line-height: 16px; text-transform: none !important; }
+.fs-album-detail-content-module-metadata-column .mantine-PillGroup-group { --pg-gap: 4px !important; justify-content: flex-start; }
+.fs-album-detail-content-module-external-links-group { justify-content: flex-start; gap: 4px; margin-left: -4px; }
+.fs-album-detail-content-module-external-links-group .fs-action-icon-module-root { width: var(--kiln-row); height: var(--kiln-row); min-width: 0; min-height: 0; }
+.fs-album-detail-content-module-external-links-group svg { width: 16px; height: 16px; }
+
+/* Feishin places floating column headings 95 px down, under a window title bar and a page title; here the title alone is 44 px. */
+.fs-item-table-list-module-sticky-header, .fs-item-table-list-module-sticky-group-row { margin-top: -51px; }
+
+/* The artist reads straight after the title, then the numbers. */
+.fs-library-header-module-metadata-section .fs-album-detail-header-module-metadata-group { order: 1; color: var(--theme-colors-foreground-muted); }
+.fs-library-header-module-metadata-section .fs-album-detail-header-module-metadata-group:nth-child(2) { order: 0; }
+.fs-library-header-module-metadata-section .fs-album-detail-header-module-metadata-group:first-child .fs-text-module-root { color: var(--theme-colors-foreground-muted); }
+.fs-library-header-module-metadata-section .fs-album-detail-header-module-metadata-group:first-child > :first-child { display: none; }
+.fs-library-header-module-metadata-section .fs-library-header-module-library-header-menu { order: 2; }
+.fs-library-header-module-metadata-section > .mantine-Stack-root { gap: 8px; }
+.fs-album-detail-content-module-detail-container > .mantine-Stack-root { margin-top: 0 !important; order: 2; }
+
+/* Artist: the same edges, gaps and labels as an album. */
+.fs-library-container-module-container > * { flex-shrink: 0; }
+.fs-album-artist-detail-content-module-detail-container { gap: 16px; padding: 0 16px 24px; }
+.fs-album-artist-detail-content-module-album-section-container { gap: 24px; }
+.fs-album-artist-detail-content-module-detail-container :is([style*='uppercase'], .mantine-Button-root, .mantine-Button-root *, a, a *) { font-size: 12px !important; font-weight: 500 !important; text-transform: none !important; }
+.fs-album-artist-detail-content-module-detail-container a.fs-action-icon-module-root[target='_blank'] { width: var(--kiln-row); height: var(--kiln-row); min-width: 0; min-height: 0; }
+.fs-album-artist-detail-content-module-detail-container a.fs-action-icon-module-root[target='_blank'] svg { width: 16px; height: 16px; }
+
+/* List pages: a 44 px title row. */
+.fs-page-header-module-container:not([style*='absolute']) { height: 44px !important; }
+
+/* Home starts at the top. */
+.fs-library-container-module-container > .mantine-Stack-root[style*='padding'] { gap: 24px; margin-bottom: 16px; padding: 16px !important; }
+
+/* Below 768 px Feishin uses its small layout: one 48 px strip holds the menu, the track and the transport. */
+@media (max-width: 768px) {
+  #mobile-layout { grid-template-rows: 0 calc(100dvh - var(--kiln-player)) var(--kiln-player); }
+  #mobile-layout #player-bar { z-index: 100; }
+  .fs-item-table-list-module-sticky-header, .fs-item-table-list-module-sticky-group-row { display: none; }
+  /* Pinned filters would take half the window; the filter button still opens them. */
+  .fs-list-with-sidebar-container-module-sidebar-container { display: none !important; }
+  .fs-animated-page-module-animated-page > .fs-page-header-module-container[style*='absolute'] { display: none; }
+  .fs-mobile-layout-module-drawer-button { z-index: 101; bottom: 10px; left: 8px; width: var(--kiln-row); height: var(--kiln-row); min-width: 0; min-height: 0; border: 0; border-radius: 6px; background: transparent; backdrop-filter: none; }
+  .fs-mobile-layout-module-drawer-button:hover { background: var(--theme-kiln-raised); }
+  .fs-mobile-playerbar-module-container { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); height: var(--kiln-player); padding: 0 8px; border-top: 1px solid var(--theme-kiln-raised); }
+  .fs-mobile-playerbar-module-content-wrapper { padding-left: 36px; }
+  .fs-mobile-playerbar-module-image { width: 32px; height: 32px; }
+  .fs-mobile-playerbar-module-metadata-stack { max-width: none; }
+  .fs-mobile-playerbar-module-line-item { line-height: 16px; }
+  .fs-mobile-playerbar-module-line-item > * { min-height: 0; line-height: 16px; }
+  .fs-mobile-playerbar-module-line-item .fs-action-icon-module-root { width: 16px !important; height: 16px !important; }
+  .fs-mobile-playerbar-module-line-item:nth-child(3) { display: none; }
+  .fs-mobile-playerbar-module-secondary .fs-text-module-root { color: var(--theme-colors-foreground-muted); }
+  .fs-mobile-playerbar-module-controls-wrapper { gap: 2px; }
+
+  .fs-library-header-module-library-header { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; }
+  .fs-library-header-module-library-header .fs-library-header-module-image, .fs-library-header-module-library-header .item-image-placeholder { width: 96px !important; height: 96px; }
+  .fs-library-header-module-metadata-section, .fs-library-header-module-metadata-section > .mantine-Stack-root { gap: 4px; }
+  .fs-library-header-module-title { overflow: hidden; font-size: 18px !important; line-height: 24px !important; text-overflow: ellipsis; white-space: nowrap; display: block; max-width: 100%; }
+  .fs-library-header-module-library-header-menu { flex-direction: row; justify-content: space-between; }
+
+  .fs-album-detail-content-module-detail-container { gap: 12px; padding: 0 12px 12px; }
+  .fs-album-detail-content-module-content-layout { grid-template-areas: 'songs' 'metadata'; }
+  .fs-album-detail-content-module-metadata-column { flex-flow: row wrap; gap: 12px 24px; }
+  .fs-album-artist-detail-content-module-detail-container { gap: 12px; padding: 0 12px 12px; }
+  .fs-library-container-module-container > .mantine-Stack-root[style*='padding'] { gap: 16px; padding: 12px !important; }
+}
+
+/* Feishin centres the album details in narrow windows; they keep the page's left edge. */
+.fs-library-header-module-metadata-section { align-items: flex-start; justify-content: flex-end; text-align: left; }
+.fs-library-header-module-metadata-section :is(.mantine-Group-root, .mantine-Stack-root) { justify-content: flex-start; }
+
+/* Full-screen player in a small window. The strip stays below it with the track and the transport, so this shows the cover, progress and modes. */
+@media (max-width: 768px) {
+  .fs-mobile-layout-module-full-screen-player-overlay { bottom: var(--kiln-player); }
+  .fs-mobile-fullscreen-player-module-container { background: var(--theme-kiln-canvas) !important; }
+  .fs-mobile-fullscreen-player-module-background-image, .fs-mobile-fullscreen-player-module-background-color, .fs-mobile-fullscreen-player-module-background-image-overlay, .fs-mobile-fullscreen-player-module-background-overlay { display: none; }
+  .fs-mobile-fullscreen-player-module-header { gap: 4px; padding: 8px; }
+  :is(.fs-mobile-fullscreen-player-module-header, .fs-mobile-fullscreen-player-module-queue-header, .fs-mobile-fullscreen-player-module-lyrics-header, .fs-mobile-fullscreen-player-module-actions-row, .fs-mobile-fullscreen-player-module-bottom-controls-bar) .fs-action-icon-module-root { flex: none; width: var(--kiln-row); height: var(--kiln-row); min-width: 0; min-height: 0; padding: 0; border-radius: 6px; }
+  .fs-mobile-fullscreen-player-module-image-container { flex: 1 1 0; padding: 8px 16px; }
+  .fs-mobile-fullscreen-player-module-image { width: min(100%, calc(100dvh - var(--kiln-player) - 176px)); max-width: none; border-radius: 6px; box-shadow: var(--theme-kiln-shadow-far); }
+  .fs-mobile-fullscreen-player-module-metadata-container { gap: 4px; padding: 8px 16px; }
+  .fs-mobile-fullscreen-player-module-progress-container { gap: 12px; padding: 4px 16px; font-variant-numeric: tabular-nums; }
+  .fs-mobile-fullscreen-player-module-controls-container { display: none; }
+  .fs-mobile-fullscreen-player-module-bottom-controls-bar { margin: 0; padding: 4px 16px 16px; border: 0; }
+  .fs-mobile-fullscreen-player-module-bottom-controls-group { justify-content: center; gap: 12px; width: auto; height: auto; }
+}
+/* Wider than it is tall: cover beside the controls. */
+@media (max-width: 768px) and (max-height: 520px) {
+  .fs-mobile-fullscreen-player-module-player-state { display: grid; grid-template: 1fr auto auto auto 1fr / calc(100dvh - var(--kiln-player)) minmax(0, 1fr); }
+  .fs-mobile-fullscreen-player-module-header { grid-area: 1 / 2; align-self: start; justify-content: flex-end; }
+  .fs-mobile-fullscreen-player-module-image-container { grid-area: 1 / 1 / -1 / 2; padding: 16px; }
+  .fs-mobile-fullscreen-player-module-image { width: 100%; }
+  .fs-mobile-fullscreen-player-module-metadata-container { grid-area: 2 / 2; }
+  .fs-mobile-fullscreen-player-module-progress-container { grid-area: 3 / 2; }
+  .fs-mobile-fullscreen-player-module-bottom-controls-bar { grid-area: 4 / 2; padding: 8px 16px; }
+}
+
+/* Mini player: a window too short for a page is only the player. */
+@media (max-width: 768px) and (max-height: 240px) {
+  #mobile-layout { grid-template-rows: 0 0 100dvh; }
+  .fs-mobile-layout-module-main-content, .fs-mobile-layout-module-drawer-button { display: none; }
+  .fs-mobile-playerbar-module-container { grid-template-columns: minmax(0, 1fr) auto; height: 100dvh; padding: 12px; border: 0; }
+  .fs-mobile-playerbar-module-content-wrapper { gap: 12px; padding-left: 0; }
+  .fs-mobile-playerbar-module-image { width: min(calc(100dvh - 24px), 216px); height: min(calc(100dvh - 24px), 216px); border-radius: 6px; }
+  .fs-mobile-playerbar-module-line-item:first-child a { font-size: 14px; }
+  .fs-mobile-playerbar-module-line-item:nth-child(3) { display: inline-block; }
+}
 }
