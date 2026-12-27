@@ -58,7 +58,7 @@ java = "temurin-25.0.5.1+2.0.LTS"
 # Releases ship a `-ui-` variant alongside the plain archive; the github: backend
 # picks the right one unaided and verifies the release's artifact attestations,
 # which none of the upstream installers do.
-"github:DeusData/codebase-memory-mcp" = "0.12.1"
+"github:DeusData/codebase-memory-mcp" = "0.13.0"
 # Ghidra: the release is one zip, not a binary, under ghidra_<version>_PUBLIC/.
 # bin_path puts support/ on PATH for analyzeHeadless; ghidraRun is in its parent.
 "github:NationalSecurityAgency/ghidra" = { version = "Ghidra_12.2_build", asset_pattern = "ghidra_*_PUBLIC_*.zip", bin_path = "ghidra_12.2_PUBLIC/support" }
