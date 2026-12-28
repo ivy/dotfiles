@@ -1,0 +1,14 @@
+id = "dotfiles.glyphs"
+name = "Nerd Font glyphs"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Label agents and their states with Nerd Font glyphs in the sidebar"
+platforms = ["linux", "macos"]
+
+# Metadata lives in the running server, so it is reapplied on every start.
+[[startup]]
+command = ["sh", "label-agents"]
+
+[[events]]
+on = "pane.agent_detected"
+command = ["sh", "label-agents"]

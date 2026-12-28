@@ -1,0 +1,39 @@
+#!/bin/sh
+# Prefix agent names and states with Nerd Font glyphs in herdr's sidebar.
+#
+# Sidebar rows in home/dot_config/herdr/config.toml accept only named tokens, no
+# literal text, so glyphs have to be reported as pane metadata. herdr runs this
+# at startup and when it detects an agent; see herdr-plugin.toml.
+#
+# Glyphs are from the Material Design set (nf-md-*).
+
+set -eu
+
+# The path names the binary the server started from, which a tool upgrade can
+# remove from under a running server.
+herdr="${HERDR_BIN_PATH:-}"
+[ -x "$herdr" ] || herdr=herdr
+
+agent_glyph() {
+	case "$1" in
+	codex) echo "󰆍" ;; # console
+	*) echo "󰚩" ;;     # robot
+	esac
+}
+
+"$herdr" agent list |
+	jq -r '.result.agents[] | select(.agent) | [.pane_id, .agent] | @tsv' |
+	while IFS="$(printf '\t')" read -r pane agent; do
+		# --agent drops the labels if the pane has moved on to another agent. A
+		# pane that closed since the listing is not worth failing the rest for.
+		"$herdr" pane report-metadata "$pane" \
+			--source dotfiles:glyphs \
+			--agent "$agent" \
+			--display-agent "$(agent_glyph "$agent") $agent" \
+			--state-label "blocked=󰀦 blocked" \
+			--state-label "working=󰒓 working" \
+			--state-label "done=󰗠 done" \
+			--state-label "idle=󰒲 idle" \
+			--state-label "unknown=󰋗 unknown" \
+			>/dev/null </dev/null || true
+	done

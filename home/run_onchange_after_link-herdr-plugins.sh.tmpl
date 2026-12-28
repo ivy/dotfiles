@@ -1,0 +1,17 @@
+#!/bin/bash
+# Register the herdr plugins in this repo with herdr.
+# manifest hash: {{ include "dot_local/share/dotfiles/herdr-glyphs/herdr-plugin.toml" | sha256sum }}
+
+[[ -n "${DEBUG:-}" ]] && set -o xtrace
+set -o errexit
+set -o nounset
+
+if ! command -v mise >/dev/null 2>&1 || ! herdr="$(mise which herdr 2>/dev/null)"; then
+	printf 'herdr not installed — skipping its plugins\n'
+	exit 0
+fi
+
+# A failure costs glyphs in the sidebar, so it warns instead of failing the apply.
+if ! "${herdr}" plugin link "${HOME}/.local/share/dotfiles/herdr-glyphs" >/dev/null </dev/null; then
+	printf 'warning: herdr plugin link failed — the sidebar will show plain names\n' >&2
+fi

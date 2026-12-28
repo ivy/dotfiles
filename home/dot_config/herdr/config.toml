@@ -193,6 +193,26 @@ prompt_new_tab_name = false
 # tmux: set -g pane-border-status top with #{pane_title} in the border.
 show_agent_labels_on_pane_borders = true
 
+# Tell states apart by shape as well as color. herdr hardcodes these icons, so
+# they are plain Unicode; the Nerd Font glyphs sit beside them, reported by the
+# plugin in home/dot_local/share/dotfiles/herdr-glyphs.
+status_indicators = "symbols"
+
+# Glyphs are 󰒋 nf-md-server and 󰅐 nf-md-clock_outline.
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = "printf '󰒋 %s' \"$(uname -n | cut -d. -f1)\"", interval_seconds = 3600 },
+  { type = "datetime", format = "󰅐 %H:%M" },
+]
+tab_bar_right_separator = "  "
+
+# state_text carries the glyph-prefixed state.
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "machine", "workspace", "tab"],
+  ["agent", "state_text"],
+]
+
 [ui.toast]
 # The tmux-powerline notification rail's counterpart: say something in-app when a
 # background agent finishes or blocks.

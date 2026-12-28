@@ -116,6 +116,7 @@ Browse the two dirs above for the full set (~35 skills).
 | Renovate & version pinning | [docs/renovate.md](docs/renovate.md) |
 | Neovim / LazyVim | [docs/neovim.md](docs/neovim.md) |
 | tmux | [docs/tmux.md](docs/tmux.md) |
+| herdr | [docs/herdr.md](docs/herdr.md) |
 | tmux-powerline (notification rail) | [docs/tmux-powerline.md](docs/tmux-powerline.md) |
 | Zsh | [docs/zsh.md](docs/zsh.md) |
 | macOS preferences | [docs/macos.md](docs/macos.md) |
