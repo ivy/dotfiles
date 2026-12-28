@@ -87,11 +87,15 @@ set_bash_tool_shell() {
 	fi
 }
 
-# Set global tool permissions so we don't re-approve common tools per-project
+# Set global tool permissions so we don't re-approve common tools per-project,
+# and give every session access to the source checkouts. The directory is granted
+# here rather than with `--add-dir`, which asks for confirmation on every launch
+# and would leave each pane herdr resumes waiting at a dialog.
 set_permissions() {
 	printf 'setting global permissions in %s\n' "${SETTINGS}"
-	jq '.permissions = {
+	jq --arg src "${HOME}/src" '.permissions = {
         "defaultMode": "auto",
+        "additionalDirectories": [$src],
         "allow": [
             "Bash(arch:*)",
             "Bash(base64:*)",

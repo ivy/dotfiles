@@ -241,10 +241,9 @@ alias mise='GITHUB_TOKEN="$(gh auth token)" command mise'
 {{- end }}
 
 {{- if lookPath "claude" }}
-# Give Claude Code access to source checkouts and pin the model for
-# interactive/prompt sessions, but leave subcommands (mcp, update, doctor, …)
-# untouched — they take neither flag and shouldn't have them injected. --model
-# is passed explicitly because managed settings override the `model` key in
+# Pin the model for interactive/prompt sessions, but leave subcommands (mcp,
+# update, doctor, …) untouched — they don't take the flag. --model is passed
+# explicitly because managed settings override the `model` key in
 # ~/.claude/settings.json; a CLI flag outranks both. Can't be an alias: a bare
 # prompt (`claude "fix x"`) is a non-flag positional just like a subcommand, so
 # the only reliable way to tell them apart is to match the known subcommand names.
@@ -253,7 +252,7 @@ claude() {
     agents|auth|auto-mode|doctor|install|mcp|plugin|plugins|project|setup-token|ultrareview|update|upgrade)
       command claude "$@" ;;
     *)
-      command claude --add-dir ~/src --model opus "$@" ;;
+      command claude --model opus "$@" ;;
   esac
 }
 {{- end }}

@@ -153,3 +153,19 @@ run_sync() {
 
 	[[ "$output" == *"herdr version: ${version}"* ]]
 }
+
+@test "grants every session access to ~/src" {
+	make_stubs
+
+	run_sync
+	[ "$status" -eq 0 ]
+
+	jq -e --arg src "$TEST_HOME_DIR/src" '.permissions.additionalDirectories == [$src]' \
+		"$TEST_HOME_DIR/.claude/settings.json"
+}
+
+# --add-dir asks for confirmation on every launch, which blocks resumed panes.
+@test "the zsh claude wrapper does not pass --add-dir" {
+	run grep -n -- 'command claude .*--add-dir' home/dot_zshrc.tmpl
+	[ "$status" -eq 1 ]
+}

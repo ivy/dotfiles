@@ -164,6 +164,10 @@ cannot pin them. Updates are agent-driven via `claude plugin update`
 (e.g. during `/update`). See [ADR-006](adrs/006-declarative-claude-code-extensions.md)
 for the full reasoning and revisit conditions.
 
+## Every session can reach `~/src`
+
+`sync-claude-settings` lists `~/src` in `permissions.additionalDirectories`, so a session started in one checkout can read the others. Passing `--add-dir ~/src` instead shows a confirmation dialog on every launch, which blocks sessions that herdr resumes after a restart. This grants file access, not trust. Trust lets a repository's own hooks, MCP servers, and settings take effect, and it covers only the repositories owned by `ivy` and `steading-ai`. Claude Code records it per git repository in `~/.claude.json` (`projects["<path>"].hasTrustDialogAccepted`); trusting a parent directory does not cover the repositories inside it. A new clone asks once, on its first launch.
+
 ## The Bash tool runs bash
 
 `sync-claude-settings` sets `CLAUDE_CODE_SHELL` to bash (`/usr/bin/bash` on Linux, Homebrew's bash on macOS, whose `/bin/bash` 3.2 Claude Code rejects). Without it, the Bash tool runs the login shell, zsh, and agents write bash. zsh gives some bash-legal names special meaning: `path` is tied to `$PATH`, so a loop like `while read -r size path` silently replaces `PATH` with a data directory, and the next command can run whatever executable that directory holds under the same name.
