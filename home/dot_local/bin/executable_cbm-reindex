@@ -49,6 +49,10 @@ readonly EXCLUDE=(
 	# 3.8 GB Unreal Engine source clone kept for reference. A full index ran
 	# above 600% CPU for minutes against UE builds sharing the host.
 	"github.com/EpicGames/UnrealEngine"
+	# Linux networking tree, 1.8 GB checked out. A full index peaks near 18 GB of
+	# memory plus 3 GB of swap and writes an 18 GB database, enough pressure for
+	# systemd-oomd to kill the login session beside it.
+	"git.kernel.org/netdev/net"
 )
 
 if [[ ! -x "$CBM" ]]; then
