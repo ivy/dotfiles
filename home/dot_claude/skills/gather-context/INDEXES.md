@@ -18,10 +18,10 @@ capitals keeps them:
 
 ```
 ~/src/github.com/backstage/backstage  →  github-com-backstage-backstage
-~/src/github.com/Gusto/glide          →  github-com-Gusto-glide      ← not "gusto"
+~/src/github.com/Acme/widget          →  github-com-Acme-widget      ← not "acme"
 ```
 
-Lowercasing an owner is a hard miss, not a fuzzy one: `github-com-gusto-glide`
+Lowercasing an owner is a hard miss, not a fuzzy one: `github-com-acme-widget`
 returns "project not found or not indexed".
 
 **Do not call `list_projects`.** It returns roughly 66,000 characters here and

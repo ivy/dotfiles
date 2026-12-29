@@ -289,7 +289,7 @@ Case is preserved — the lookup is exact:
 
 ```
 ~/src/github.com/backstage/backstage  →  github-com-backstage-backstage
-~/src/github.com/Gusto/glide          →  github-com-Gusto-glide
+~/src/github.com/Acme/widget          →  github-com-Acme-widget
 ```
 
 Lowercasing a capitalised owner is a hard miss, not a fuzzy one. Build the name and

@@ -15,7 +15,7 @@ Skip it when plain tools are already precise: a known file, an exact string in t
 
 ## Naming the project
 
-Every tool takes a `project`. Derive it from the checkout path instead of looking it up: drop `~/src/`, then map `.` and `/` to `-`, preserving case. `~/src/github.com/Gusto/glide` is `github-com-Gusto-glide`; lowercasing `Gusto` is a miss.
+Every tool takes a `project`. Derive it from the checkout path instead of looking it up: drop `~/src/`, then map `.` and `/` to `-`, preserving case. `~/src/github.com/Acme/widget` is `github-com-Acme-widget`; lowercasing `Acme` is a miss.
 
 Don't call `list_projects` to find a name — its output overflows the result budget. The roster embedded in an unknown-project error is partial, so a name missing from it may still be indexed; call `index_status` on the derived name to be sure.
 

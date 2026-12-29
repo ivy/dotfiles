@@ -106,7 +106,7 @@ Two local indexes answer in one call what an Explore agent spends several greps 
 | Where is this defined, who calls it, what would a change reach? | `codebase-memory` — every repo in `~/src`, not just this one |
 | Have I already written about this — a decision, a note, prior research? | `qmd` — the markdown vault |
 
-Project names are derived, never looked up: `~/src/<host>/<owner>/<repo>` → `<host>-<owner>-<repo>`, dots and slashes to dashes, **case preserved** — `Gusto/glide` is `github-com-Gusto-glide`, and lowercasing it returns "project not found". **Do not call `list_projects`** — it overruns the result budget at this corpus size.
+Project names are derived, never looked up: `~/src/<host>/<owner>/<repo>` → `<host>-<owner>-<repo>`, dots and slashes to dashes, **case preserved** — `Acme/widget` is `github-com-Acme-widget`, and lowercasing it returns "project not found". **Do not call `list_projects`** — it overruns the result budget at this corpus size.
 
 Both indexes **locate**; neither is authoritative about behaviour. Treat every hit as a pointer and `Read` the file before asserting anything about it. A stale index answers confidently and gives no signal that it is out of date.
 
