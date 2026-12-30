@@ -249,7 +249,7 @@ if [[ -n "$seen" ]]; then
 		name="$(basename "$db" .db)"
 		# CBM's own stores, not projects.
 		[[ "$name" == _config || "$name" == activity ]] && continue
-		if printf '%s' "$seen" | grep -Fxq -- "$name"; then
+		if grep -Fxq -- "$name" <<<"$seen"; then
 			continue
 		fi
 
