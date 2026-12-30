@@ -124,7 +124,10 @@ pipx = "1.18.16"
 "npm:@openai/codex" = "0.169.0"
 "npm:@playwright/mcp" = "0.0.85"
 "npm:@owloops/claude-powerline" = "1.32.8"
-"npm:@tobilu/qmd" = "2.8.3"
+# stdout-update 4.1.2 was published by hand, without the provenance 4.1.1 has. Its
+# code matches 4.1.1; it only corrects the package's export paths. See
+# https://github.com/keindev/stdout-update/issues/1161
+"npm:@tobilu/qmd" = { version = "2.8.3", trust_policy_excludes = ["stdout-update@4.1.2"] }
 "npm:bktide" = "1.0.1782920867"
 "npm:ccusage" = "20.0.51"
 "npm:git-mob" = "4.0.1"

@@ -6141,9 +6141,12 @@ specifiers = ["0.0.85"]
 
 [[tools."npm:@tobilu/qmd"]]
 version = "2.8.3"
-aube = { path = ".mise/locks/npm-tobilu-qmd/2.8.3", digest = "sha256:e815688ce79ed87333e2b1750ee51571c3ed45d2ba63428b3f946cf3cfebb377" }
+aube = { path = ".mise/locks/npm-tobilu-qmd/2.8.3~5552be1a", digest = "sha256:ef891ee1b5aca26fe202c21f7ac65d3c7b8e28848faab1c6474b15139357d90d" }
 backend = "npm:@tobilu/qmd"
 specifiers = ["2.8.3"]
+
+[tools."npm:@tobilu/qmd".options]
+trust_policy_excludes = '["stdout-update@4.1.2"]'
 
 [[tools."npm:bktide"]]
 version = "1.0.1782920867"
