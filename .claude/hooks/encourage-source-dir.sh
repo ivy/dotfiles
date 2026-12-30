@@ -97,9 +97,10 @@ Bash)
 	fi
 
 	# Check if command references home directory (check both resolved and original)
-	if echo "$command" | grep -qF "$HOME/" ||
-		echo "$command" | grep -qF "$ORIG_HOME/" ||
-		echo "$command" | grep -qE '(~/|\$HOME/)'; then
+	if [[ "$command" == *"$HOME/"* ||
+		"$command" == *"$ORIG_HOME/"* ||
+		"$command" == *'~/'* ||
+		"$command" == *'$HOME/'* ]]; then
 		jq -n --arg ctx "$(
 			cat <<MSG
 Note: This command references files in ~/. This is a chezmoi-managed repo — do
