@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "@openai/codex": "0.169.0"
+    "renovate": "45.56.2"
   }
 }

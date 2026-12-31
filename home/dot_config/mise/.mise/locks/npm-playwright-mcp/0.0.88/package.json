@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "markdownlint-cli": "0.50.0"
+    "@playwright/mcp": "0.0.88"
   }
 }
