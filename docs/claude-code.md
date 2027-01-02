@@ -216,5 +216,7 @@ per-Bash-call environment doesn't persist.
 
 `claude`, `codex` and `opencode` start through [Firebreak](https://github.com/ivy/firebreak), which runs each shell command in its own systemd scope so a runaway build dies without taking the session with it. The routing is mise [command wrappers](https://mise.jdx.dev/dev-tools/shims.html#command-wrappers) in `home/dot_config/mise/conf.d/firebreak.toml`.
 
+On macOS the agents start directly. Firebreak has no macOS version, and a wrapper without it would stop them from starting, so the tool is marked `os = ["linux"]` and the install script links the wrappers only on Linux.
+
 - `firebreak doctor` checks that it works.
 - `FIREBREAK=off claude` starts one session without it.
