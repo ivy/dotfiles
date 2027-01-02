@@ -1,16 +1,23 @@
 #!/bin/bash
-# Give Caps Lock its own job back and keep everything else in Hyprland's input
-# settings. Omarchy makes it the Compose key, which moves to Right Alt.
+# Turn off Omarchy's key remapping and keep everything else in Hyprland's input
+# settings. Omarchy makes Caps Lock the Compose key.
 set -euo pipefail
 
+compose_on_right_alt='
+
+-- Caps Lock is Caps Lock. Compose (emoji and accents) is Right Alt.
+hl.config({ input = { kb_options = "compose:ralt" } })'
+
 input=$(cat)
+input=${input/"$compose_on_right_alt"/}
 if [[ -n $input ]]; then
   printf '%s\n' "$input"
 fi
-if [[ $input != *'kb_options = "compose:ralt"'* ]]; then
+if [[ $input != *'kb_options = "" }'* ]]; then
   cat <<'LUA'
 
--- Caps Lock is Caps Lock. Compose (emoji and accents) is Right Alt.
-hl.config({ input = { kb_options = "compose:ralt" } })
+-- No key is remapped: Caps Lock is Caps Lock, and both Alts are Alt, so
+-- Alt+arrows jump words from either side. This leaves no Compose key.
+hl.config({ input = { kb_options = "" } })
 LUA
 fi
