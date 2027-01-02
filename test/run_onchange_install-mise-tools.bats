@@ -29,3 +29,16 @@ load test_helper
 	[ "$config_line" -lt "$install_line" ]
 	[ "$lock_line" -lt "$install_line" ]
 }
+
+@test "routes agents through Firebreak on linux only" {
+	local script_file="home/run_onchange_before_10-install-mise-tools.sh.tmpl"
+
+	run chezmoi execute-template --config "$(chezmoi_config linux)" --file "$script_file"
+	[ "$status" -eq 0 ]
+	assert_script_structure "$output"
+	[[ "$output" == *'.config/mise/conf.d/firebreak.toml"'* ]]
+
+	run chezmoi execute-template --config "$(chezmoi_config darwin)" --file "$script_file"
+	[ "$status" -eq 0 ]
+	[[ "$output" != *'ln -sfn '*'firebreak.toml'* ]]
+}

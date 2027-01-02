@@ -1,0 +1,15 @@
+# Start agents through Firebreak. Linux only, because it needs systemd:
+# run_onchange_before_10-install-mise-tools.sh.tmpl links this file there.
+# Skip it for one run with FIREBREAK=off.
+# https://mise.jdx.dev/dev-tools/shims.html#command-wrappers
+[wrappers.claude]
+command = "firebreak"
+args = ["claude"]
+
+[wrappers.codex]
+command = "firebreak"
+args = ["codex"]
+
+[wrappers.opencode]
+command = "firebreak"
+args = ["opencode"]

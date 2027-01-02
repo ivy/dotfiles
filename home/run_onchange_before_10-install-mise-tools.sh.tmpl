@@ -2,6 +2,7 @@
 
 # mise config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
 # mise lock hash: {{ include "dot_config/mise/mise.lock" | sha256sum }}
+# firebreak wrappers hash: {{ include "dot_config/mise/conf.d/firebreak.toml" | sha256sum }}
 
 [ -n "${DEBUG:-}" ] && set -o xtrace
 set -o errexit
@@ -22,6 +23,11 @@ set -o nounset
 mkdir -p "${HOME}/.config/mise"
 ln -sfn "{{ .chezmoi.sourceDir }}/dot_config/mise/config.toml" "${HOME}/.config/mise/config.toml"
 ln -sfn "{{ .chezmoi.sourceDir }}/dot_config/mise/mise.lock" "${HOME}/.config/mise/mise.lock"
+{{- if eq .chezmoi.os "linux" }}
+# Firebreak needs systemd, so agents are only routed through it on Linux.
+mkdir -p "${HOME}/.config/mise/conf.d"
+ln -sfn "{{ .chezmoi.sourceDir }}/dot_config/mise/conf.d/firebreak.toml" "${HOME}/.config/mise/conf.d/firebreak.toml"
+{{- end }}
 
 # Only run if mise is available
 if ! command -v mise >/dev/null 2>&1; then
@@ -83,6 +89,8 @@ if [ -z "${GITHUB_TOKEN:-}" ] && command -v gh >/dev/null 2>&1; then
     export GITHUB_TOKEN
 fi
 mise install --yes --verbose
+# Installing nothing new leaves command wrappers as they were.
+mise reshim
 
 # Some better-sqlite3 releases ship C++ source only and rely on an install
 # script to fetch a prebuilt binary. Dependency install scripts do not run here

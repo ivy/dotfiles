@@ -211,3 +211,10 @@ per-Bash-call environment doesn't persist.
 | `home/dot_local/libexec/executable_block-adhoc-installers` | the guard hook |
 | `home/dot_claude/skills/install/` | the `/install` router skill |
 | `~/.config/chezmoi/chezmoi.toml` `[data.claudeExtensionsExtra]` | machine-local private extras (uncommitted) |
+
+## Firebreak (Linux)
+
+`claude`, `codex` and `opencode` start through [Firebreak](https://github.com/ivy/firebreak), which runs each shell command in its own systemd scope so a runaway build dies without taking the session with it. The routing is mise [command wrappers](https://mise.jdx.dev/dev-tools/shims.html#command-wrappers) in `home/dot_config/mise/conf.d/firebreak.toml`.
+
+- `firebreak doctor` checks that it works.
+- `FIREBREAK=off claude` starts one session without it.

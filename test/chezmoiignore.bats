@@ -50,6 +50,7 @@ managed_for() {
 
 	[[ "$output" != *".config/mise/config.toml"* ]]
 	[[ "$output" != *".config/mise/mise.lock"* ]]
+	[[ "$output" != *".config/mise/conf.d"* ]]
 }
 
 # Moshi is opt-in per machine. The failure notifier is not gated: it is best

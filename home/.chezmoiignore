@@ -18,6 +18,8 @@ Library/**
 # not copied.
 .config/mise/config.toml
 .config/mise/mise.lock
+.config/mise/conf.d
+.config/mise/conf.d/**
 
 # Moshi is opt-in per machine (data.moshi.enabled, prompted by chezmoi init).
 {{ if not (dig "moshi" "enabled" false .) }}
