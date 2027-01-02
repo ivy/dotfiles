@@ -6295,7 +6295,7 @@ specifiers = ["0.0.88"]
 
 [[tools."npm:@tobilu/qmd"]]
 version = "2.9.0"
-aube = { path = ".mise/locks/npm-tobilu-qmd/2.9.0~5552be1a", digest = "sha256:9cc5f22b86002419a99d7af461e9574ea607d8d0af1bc162a4be4d9cd5babec6" }
+aube = { path = ".mise/locks/npm-tobilu-qmd/2.9.0~5552be1a", digest = "sha256:890ca59996b75078f9e9b54ebb615ea8b1d1ddd6d1dad0ba2e1f0526301b0ca0" }
 backend = "npm:@tobilu/qmd"
 specifiers = ["2.9.0"]
 
