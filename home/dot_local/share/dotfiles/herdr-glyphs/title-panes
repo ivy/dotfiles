@@ -1,0 +1,40 @@
+#!/bin/sh
+# Title Claude panes with their session name, so a border says which session it
+# frames rather than only that it holds Claude.
+#
+# Claude Code puts the session name in the terminal title, but herdr's borders
+# show only reported titles, manual names and agent labels. herdr runs this on
+# the events in herdr-plugin.toml.
+
+set -eu
+
+# The path names the binary the server started from, which a tool upgrade can
+# remove from under a running server.
+herdr="${HERDR_BIN_PATH:-}"
+[ -x "$herdr" ] || herdr=herdr
+
+# A reported title outranks a manual pane name, so named panes get none. Report
+# only differences: a new title fires pane.agent_status_changed, which runs this
+# again. herdr caps titles at 80 characters, so compare against the same cut.
+"$herdr" pane list |
+	jq -r '
+		.result.panes[]
+		| select(.agent == "claude")
+		| (if .label then "" else (.terminal_title_stripped // "")[0:80] end) as $want
+		| select($want != (.title // ""))
+		| [.pane_id, $want]
+		| @tsv' |
+	while IFS="$(printf '\t')" read -r pane title; do
+		if [ -n "$title" ]; then
+			set -- --title "$title"
+		else
+			set -- --clear-title
+		fi
+		# --agent drops the title once Claude exits. A pane that closed since the
+		# listing is not worth failing the rest for.
+		"$herdr" pane report-metadata "$pane" \
+			--source dotfiles:title \
+			--agent claude \
+			"$@" \
+			>/dev/null </dev/null || true
+	done

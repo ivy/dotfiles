@@ -193,6 +193,9 @@ prompt_new_tab_name = false
 # tmux: set -g pane-border-status top with #{pane_title} in the border.
 show_agent_labels_on_pane_borders = true
 
+# Frame lone panes too: the border is where the session name shows.
+pane_borders = "always"
+
 # Tell states apart by shape as well as color. herdr hardcodes these icons, so
 # they are plain Unicode; the Nerd Font glyphs sit beside them, reported by the
 # plugin in home/dot_local/share/dotfiles/herdr-glyphs.
@@ -211,6 +214,13 @@ tab_bar_right_separator = "  "
 rows = [
   ["state_icon", "machine", "workspace", "tab"],
   ["agent", "state_text"],
+]
+
+# Every Claude row would otherwise read "claude", so show the session name.
+[ui.sidebar.agents.rows_by_agent]
+claude = [
+  ["state_icon", "machine", "workspace", "tab"],
+  ["terminal_title_stripped", "state_text"],
 ]
 
 [ui.toast]

@@ -2,7 +2,7 @@ id = "dotfiles.glyphs"
 name = "Nerd Font glyphs"
 version = "0.1.0"
 min_herdr_version = "0.9.5"
-description = "Label agents and their states with Nerd Font glyphs in the sidebar"
+description = "Label agents and their states with Nerd Font glyphs, and title Claude panes with their session name"
 platforms = ["linux", "macos"]
 
 # Metadata lives in the running server, so it is reapplied on every start.
@@ -12,3 +12,16 @@ command = ["sh", "label-agents"]
 [[events]]
 on = "pane.agent_detected"
 command = ["sh", "label-agents"]
+
+[[startup]]
+command = ["sh", "title-panes"]
+
+# Plugins cannot hook terminal title changes. A session is named while it works,
+# so a status change follows; focus catches a /rename in an idle session.
+[[events]]
+on = "pane.agent_status_changed"
+command = ["sh", "title-panes"]
+
+[[events]]
+on = "pane.focused"
+command = ["sh", "title-panes"]
