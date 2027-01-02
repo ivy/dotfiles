@@ -59,6 +59,10 @@ switch_workspace = ["prefix+shift+1..9", "alt+1..9"]
 next_workspace = "prefix+shift+j"
 previous_workspace = "prefix+shift+k"
 
+# ctrl+/ is the prefixless toggle. The cost is LazyVim's terminal toggle on the
+# same key, which no longer reaches nvim in a pane; <leader>ft still opens it.
+toggle_sidebar = ["prefix+b", "ctrl+/"]
+
 # The prefixless layer follows the shape of what it addresses: the Space
 # sidebar is vertical, so Spaces take j/k above, and the tab strip is
 # horizontal, so tabs take h/l here. prefix+p and prefix+n are herdr's own
