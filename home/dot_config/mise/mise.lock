@@ -4693,44 +4693,44 @@ url = "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe"
 url_api = "https://api.github.com/repos/ip7z/7zip/releases/assets/720544254"
 
 [[tools."github:ivy/firebreak"]]
-version = "0.2.0"
+version = "0.3.0"
 backend = "github:ivy/firebreak"
-specifiers = ["0.2.0"]
+specifiers = ["0.3.0"]
 
 [tools."github:ivy/firebreak"."platforms.linux-arm64"]
-checksum = "sha256:17544f9b277ecdcbe36b78c70c43111881f917ccea231462fd50aa86eebcb132"
-url = "https://github.com/ivy/firebreak/releases/download/v0.2.0/firebreak-0.2.0-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988205087"
+checksum = "sha256:d183923c7fa73ffee5b5f54e3bbbfac0745958f3f702f8425f68fb36305315a4"
+url = "https://github.com/ivy/firebreak/releases/download/v0.3.0/firebreak-0.3.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988371578"
 provenance = "github-attestations"
 
 [tools."github:ivy/firebreak"."platforms.linux-arm64-musl"]
-checksum = "sha256:17544f9b277ecdcbe36b78c70c43111881f917ccea231462fd50aa86eebcb132"
-url = "https://github.com/ivy/firebreak/releases/download/v0.2.0/firebreak-0.2.0-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988205087"
+checksum = "sha256:d183923c7fa73ffee5b5f54e3bbbfac0745958f3f702f8425f68fb36305315a4"
+url = "https://github.com/ivy/firebreak/releases/download/v0.3.0/firebreak-0.3.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988371578"
 provenance = "github-attestations"
 
 [tools."github:ivy/firebreak"."platforms.linux-x64"]
-checksum = "sha256:6d9db7799bf846face3c7eeba057bbeae51231e591c5fb5fa09bb3d0f28ebc1b"
-url = "https://github.com/ivy/firebreak/releases/download/v0.2.0/firebreak-0.2.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988205084"
+checksum = "sha256:f0eb1ec46d85af49472d9801c88b98ce0c5bcfc8e205cf1debc7d088ca3e4e5f"
+url = "https://github.com/ivy/firebreak/releases/download/v0.3.0/firebreak-0.3.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988371577"
 provenance = "github-attestations"
 
 [tools."github:ivy/firebreak"."platforms.linux-x64-baseline"]
-checksum = "sha256:6d9db7799bf846face3c7eeba057bbeae51231e591c5fb5fa09bb3d0f28ebc1b"
-url = "https://github.com/ivy/firebreak/releases/download/v0.2.0/firebreak-0.2.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988205084"
+checksum = "sha256:f0eb1ec46d85af49472d9801c88b98ce0c5bcfc8e205cf1debc7d088ca3e4e5f"
+url = "https://github.com/ivy/firebreak/releases/download/v0.3.0/firebreak-0.3.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988371577"
 provenance = "github-attestations"
 
 [tools."github:ivy/firebreak"."platforms.linux-x64-musl"]
-checksum = "sha256:6d9db7799bf846face3c7eeba057bbeae51231e591c5fb5fa09bb3d0f28ebc1b"
-url = "https://github.com/ivy/firebreak/releases/download/v0.2.0/firebreak-0.2.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988205084"
+checksum = "sha256:f0eb1ec46d85af49472d9801c88b98ce0c5bcfc8e205cf1debc7d088ca3e4e5f"
+url = "https://github.com/ivy/firebreak/releases/download/v0.3.0/firebreak-0.3.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988371577"
 provenance = "github-attestations"
 
 [tools."github:ivy/firebreak"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:6d9db7799bf846face3c7eeba057bbeae51231e591c5fb5fa09bb3d0f28ebc1b"
-url = "https://github.com/ivy/firebreak/releases/download/v0.2.0/firebreak-0.2.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988205084"
+checksum = "sha256:f0eb1ec46d85af49472d9801c88b98ce0c5bcfc8e205cf1debc7d088ca3e4e5f"
+url = "https://github.com/ivy/firebreak/releases/download/v0.3.0/firebreak-0.3.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ivy/firebreak/releases/assets/988371577"
 provenance = "github-attestations"
 
 [[tools."github:jdx/hk"]]

@@ -91,7 +91,7 @@ java = "temurin-25.0.5.1+2.0.LTS"
 "github:jdx/hk" = "2.19.0"
 # firebreak: runs each shell command an agent starts in its own systemd scope,
 # so a runaway build dies alone. conf.d/firebreak.toml routes agents through it.
-"github:ivy/firebreak" = { version = "0.2.0", os = ["linux"] }
+"github:ivy/firebreak" = { version = "0.3.0", os = ["linux"] }
 "github:jdx/mr-boxington" = "2.6.1"
 "github:junegunn/fzf" = "0.77.0"
 "github:librespeed/speedtest-cli" = "1.0.15"
