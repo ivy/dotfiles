@@ -1,0 +1,78 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      ccusage:
+        specifier: 20.1.7
+        version: 20.1.7
+
+packages:
+
+  '@ccusage/ccusage-darwin-arm64@20.1.7':
+    resolution: {integrity: sha512-7vBDm+cx2U8++B0NbuaDfHDFIrHD6PHdZ2WUs8tOZjZjCq8d74DTjfpOvSekwJN1BzUnWZOLJh5EjP3RT1Da2Q==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@ccusage/ccusage-darwin-x64@20.1.7':
+    resolution: {integrity: sha512-ko1xrGPAbI841L/tSKdalEHG3zxTKy1zfN0I+p5B1rFfNcRnbTYqcY+sfH/hDvSCeuR+e72IUfY7AXyoxhgBSw==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@ccusage/ccusage-linux-arm64@20.1.7':
+    resolution: {integrity: sha512-xO92YJBEBBkhMy2Cvx1qb557RmqYeBvHaw68j30X1GDBt7IdMzHF7d6y+kEx12as1DzbAq52WaLeyPymB7NusA==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@ccusage/ccusage-linux-x64@20.1.7':
+    resolution: {integrity: sha512-E4khlnSoPS526HOPMVQI02gXQz6wsuaAvuMxs6yhQT5tphYxiPPBsdNiWtRSI3bz3zBoTbliPk5tiIvq3Sikgg==}
+    cpu: [x64]
+    os: [linux]
+
+  '@ccusage/ccusage-win32-arm64@20.1.7':
+    resolution: {integrity: sha512-Yj5RM3Se1f5OMS0QaD+vUrWF8Qb/0pNf57NipH9NRXr2JFrBUI4vfdj35b1zYIDfGUjpQJ+PLwRllvxdOdy2pQ==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@ccusage/ccusage-win32-x64@20.1.7':
+    resolution: {integrity: sha512-8X2GBcaQf5RtVcwecRA4CHepB0LO6R7jOxzPq0JVSTYEiDnMSmq31kLHDSbNf7EkUUnqGA9OyAS6gIqqEoXEyw==}
+    cpu: [x64]
+    os: [win32]
+
+  ccusage@20.1.7:
+    resolution: {integrity: sha512-1zZW4EPotJiHgv2V6SvnWpGaOPfspPKuFEbtNA6Qdypp7W2F40JUpNjFAWB+zl6wMaJk/fgm5tEoULy8etx2EA==}
+    hasBin: true
+
+snapshots:
+
+  '@ccusage/ccusage-darwin-arm64@20.1.7':
+    optional: true
+
+  '@ccusage/ccusage-darwin-x64@20.1.7':
+    optional: true
+
+  '@ccusage/ccusage-linux-arm64@20.1.7':
+    optional: true
+
+  '@ccusage/ccusage-linux-x64@20.1.7':
+    optional: true
+
+  '@ccusage/ccusage-win32-arm64@20.1.7':
+    optional: true
+
+  '@ccusage/ccusage-win32-x64@20.1.7':
+    optional: true
+
+  ccusage@20.1.7:
+    optionalDependencies:
+      '@ccusage/ccusage-darwin-arm64': 20.1.7
+      '@ccusage/ccusage-darwin-x64': 20.1.7
+      '@ccusage/ccusage-linux-arm64': 20.1.7
+      '@ccusage/ccusage-linux-x64': 20.1.7
+      '@ccusage/ccusage-win32-arm64': 20.1.7
+      '@ccusage/ccusage-win32-x64': 20.1.7

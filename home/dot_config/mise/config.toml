@@ -69,18 +69,18 @@ java = "temurin-25.0.5.1+2.0.LTS"
 "github:ajeetdsouza/zoxide" = { version = "0.11.0", platforms.linux-arm64 = { asset_pattern = "zoxide-*-aarch64-unknown-linux-musl.tar.gz" } }
 # btop: upstream ships Linux binaries only; macOS gets it from Homebrew (packages.yaml)
 "github:aristocratos/btop" = { version = "1.4.8", os = ["linux"] }
-"github:atuinsh/atuin" = "18.29.0"
+"github:atuinsh/atuin" = "18.30.0"
 # plannotator: binary the plannotator Claude Code plugin's hooks invoke on PATH
-"github:backnotprop/plannotator" = "0.29.58"
+"github:backnotprop/plannotator" = "0.29.63"
 "github:boyter/scc" = "4.1.0"
 "github:buildkite/cli" = "3.78.0"
 "github:carapace-sh/carapace-bin" = "1.8.6"
-"github:charmbracelet/glow" = "3.1.0"
+"github:charmbracelet/glow" = "3.1.1"
 "github:cli/cli" = "2.108.0"
 # 7-Zip proper (7zz): extracts RAR, which the p7zip in Fedora's repos cannot
-"github:ip7z/7zip" = "26.06"
-"github:technicalpickles/cq" = "0.11.2"
-"github:dandavison/delta" = "0.25.0"
+"github:ip7z/7zip" = "26.07"
+"github:technicalpickles/cq" = "0.12.0"
+"github:dandavison/delta" = "0.26.3"
 "github:dlvhdr/gh-dash" = "4.28.1"
 "github:gitleaks/gitleaks" = "8.30.1"
 # herdr: persistent runtime for agent terminal sessions. The mise registry still
@@ -92,9 +92,9 @@ java = "temurin-25.0.5.1+2.0.LTS"
 # firebreak: runs each shell command an agent starts in its own systemd scope,
 # so a runaway build dies alone. conf.d/firebreak.toml routes agents through it.
 "github:ivy/firebreak" = { version = "0.4.1", os = ["linux"] }
-"github:jdx/mr-boxington" = "2.6.1"
+"github:jdx/mr-boxington" = "2.7.1"
 "github:junegunn/fzf" = "0.77.0"
-"github:librespeed/speedtest-cli" = "1.0.15"
+"github:librespeed/speedtest-cli" = "1.0.16"
 "github:lima-vm/lima" = "2.3.2"
 "github:mikefarah/yq" = "4.55.1"
 "github:muesli/duf" = "0.9.1"
@@ -102,7 +102,7 @@ java = "temurin-25.0.5.1+2.0.LTS"
 "github:sharkdp/bat" = "0.27.0"
 "github:sharkdp/fd" = "10.5.2"
 "github:smtg-ai/claude-squad" = "1.0.20"
-"github:sst/opencode" = "2.6.7"
+"github:sst/opencode" = "2.7.0"
 "github:starship/starship" = "1.28.1"
 # skift: agent-first project management on a DAG. The skift@skift Claude Code
 # plugin (claude-extensions.yaml) runs this binary as its MCP server.
@@ -130,13 +130,13 @@ pipx = "1.22.0"
 # Node tools via npm
 "npm:@openai/codex" = "0.180.0"
 "npm:@playwright/mcp" = "0.0.88"
-"npm:@owloops/claude-powerline" = "1.34.0"
+"npm:@owloops/claude-powerline" = "1.34.1"
 # stdout-update 4.1.2 was published by hand, without the provenance 4.1.1 has. Its
 # code matches 4.1.1; it only corrects the package's export paths. See
 # https://github.com/keindev/stdout-update/issues/1161
 "npm:@tobilu/qmd" = { version = "2.9.0", trust_policy_excludes = ["stdout-update@4.1.2"] }
-"npm:bktide" = "1.0.1798156126"
-"npm:ccusage" = "20.1.4"
+"npm:bktide" = "1.0.1798602615"
+"npm:ccusage" = "20.1.7"
 "npm:git-mob" = "4.0.1"
 "npm:obsidian-headless" = "0.0.14"
 
