@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "renovate": "45.56.2"
+    "ccusage": "20.1.7"
   }
 }

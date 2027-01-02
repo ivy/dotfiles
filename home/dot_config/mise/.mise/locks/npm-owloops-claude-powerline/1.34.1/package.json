@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "bktide": "1.0.1798156126"
+    "@owloops/claude-powerline": "1.34.1"
   }
 }
