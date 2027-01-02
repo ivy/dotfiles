@@ -33,7 +33,9 @@ keybind = ctrl+shift+w=close_tab
 keybind = ctrl+insert=copy_to_clipboard
 keybind = shift+insert=paste_from_clipboard
 
-# Send these as CSI-u, so TUIs and tmux can tell them from Enter and Alt+Enter
+# Send these as CSI-u, so TUIs and tmux can tell them from Enter and Alt+Enter.
+# Ctrl+Enter is fullscreen by default on Linux; the desktop has its own shortcut.
+keybind = ctrl+enter=csi:13;5u
 keybind = shift+enter=csi:13;2u
 keybind = alt+shift+enter=csi:13;4u
 

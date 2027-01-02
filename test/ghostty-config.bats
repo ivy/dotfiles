@@ -13,6 +13,12 @@ render_ghostty() {
 	[[ "$output" == *"keybind = shift+insert=paste_from_clipboard"* ]]
 }
 
+@test "linux: sends Ctrl+Enter to the program instead of going fullscreen" {
+	run render_ghostty linux
+	[ "$status" -eq 0 ]
+	[[ "$output" == *"keybind = ctrl+enter=csi:13;5u"* ]]
+}
+
 @test "macOS: has no Linux-only settings" {
 	run render_ghostty darwin
 	[ "$status" -eq 0 ]
