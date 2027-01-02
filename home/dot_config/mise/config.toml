@@ -14,6 +14,10 @@ min_version = "2026.10.25"
 [settings]
 color_theme = "catppuccin"
 lockfile = true
+# Off, because Renovate already holds updates back. mise's default hides
+# releases younger than 24h from `mise use` and `latest`.
+# https://mise.jdx.dev/configuration/settings.html#minimum_release_age
+minimum_release_age = "0s"
 
 # Every cargo runs through mbx (github:jdx/mr-boxington below), which keeps
 # target/ in a shared, garbage-collected store under ~/.cache/mbx. A config
